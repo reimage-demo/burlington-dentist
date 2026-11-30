@@ -1,0 +1,1617 @@
+[
+  {
+    "path": "/",
+    "url": "https://theburlingtondentist.com/",
+    "template": "Home"
+  },
+  {
+    "path": "/about-us/",
+    "url": "https://theburlingtondentist.com/about-us/",
+    "template": "About"
+  },
+  {
+    "path": "/about-us/new-patients/",
+    "url": "https://theburlingtondentist.com/about-us/new-patients/",
+    "template": "New patients"
+  },
+  {
+    "path": "/about-us/our-office/",
+    "url": "https://theburlingtondentist.com/about-us/our-office/",
+    "template": "Office"
+  },
+  {
+    "path": "/about-us/smile-gallery/",
+    "url": "https://theburlingtondentist.com/about-us/smile-gallery/",
+    "template": "Smile gallery"
+  },
+  {
+    "path": "/about-us/testimonials/",
+    "url": "https://theburlingtondentist.com/about-us/testimonials/",
+    "template": "Testimonials"
+  },
+  {
+    "path": "/act-fast-essential-tips-for-emergency-dental-care-at-home/",
+    "url": "https://theburlingtondentist.com/act-fast-essential-tips-for-emergency-dental-care-at-home/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/affordable-dentist-near-bristol-ct/",
+    "url": "https://theburlingtondentist.com/affordable-dentist-near-bristol-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/affordable-dentist-near-hartford-ct/",
+    "url": "https://theburlingtondentist.com/affordable-dentist-near-hartford-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/affordable-dentist-near-harwinton-ct/",
+    "url": "https://theburlingtondentist.com/affordable-dentist-near-harwinton-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/allergies-child-snoring-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/allergies-child-snoring-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/alternative-adhd-therapy-in-burlington-ct-and-hartford-ct/",
+    "url": "https://theburlingtondentist.com/alternative-adhd-therapy-in-burlington-ct-and-hartford-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/are-your-gums-bleeding/",
+    "url": "https://theburlingtondentist.com/are-your-gums-bleeding/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/arthritis-of-the-jaw-managing-tmj-degeneration/",
+    "url": "https://theburlingtondentist.com/arthritis-of-the-jaw-managing-tmj-degeneration/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/at-home-sleep-test-for-kids-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/at-home-sleep-test-for-kids-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/at-home-whitening-kits-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/at-home-whitening-kits-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/author/drazumadds1/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/",
+    "template": "Archive"
+  },
+  {
+    "path": "/author/drazumadds1/page/10/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/10/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/11/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/11/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/12/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/12/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/13/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/13/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/14/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/14/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/2/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/2/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/3/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/3/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/4/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/4/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/5/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/5/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/6/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/6/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/7/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/7/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/8/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/8/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/author/drazumadds1/page/9/",
+    "url": "https://theburlingtondentist.com/author/drazumadds1/page/9/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/bad-breath/",
+    "url": "https://theburlingtondentist.com/bad-breath/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/banish-bad-breath-using-these-natural-remedies/",
+    "url": "https://theburlingtondentist.com/banish-bad-breath-using-these-natural-remedies/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/bedwetting-treatment-in-burlington-ct-and-hartford-ct/",
+    "url": "https://theburlingtondentist.com/bedwetting-treatment-in-burlington-ct-and-hartford-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/behavioral-issues-pediatric-sleep-apnea-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/behavioral-issues-pediatric-sleep-apnea-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/benefits-of-dentures/",
+    "url": "https://theburlingtondentist.com/benefits-of-dentures/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/bethaney-b-brenner-dmd/",
+    "url": "https://theburlingtondentist.com/bethaney-b-brenner-dmd/",
+    "template": "Doctor biography"
+  },
+  {
+    "path": "/bleeding-gums/",
+    "url": "https://theburlingtondentist.com/bleeding-gums/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/blog-insights/",
+    "url": "https://theburlingtondentist.com/blog-insights/",
+    "template": "Blog index"
+  },
+  {
+    "path": "/bruxism-and-tmj-understanding-and-managing-the-risks/",
+    "url": "https://theburlingtondentist.com/bruxism-and-tmj-understanding-and-managing-the-risks/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/can-a-dentist-help-treat-pediatric-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/can-a-dentist-help-treat-pediatric-sleep-apnea/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/can-children-outgrow-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/can-children-outgrow-sleep-apnea/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/can-you-eat-drink-or-smoke-with-invisalign/",
+    "url": "https://theburlingtondentist.com/can-you-eat-drink-or-smoke-with-invisalign/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/category/airway/",
+    "url": "https://theburlingtondentist.com/category/airway/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/cosmetic-dentistry/",
+    "url": "https://theburlingtondentist.com/category/cosmetic-dentistry/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/dental-implants/",
+    "url": "https://theburlingtondentist.com/category/dental-implants/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/dental-sleep-medicine/",
+    "url": "https://theburlingtondentist.com/category/dental-sleep-medicine/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/dentures/",
+    "url": "https://theburlingtondentist.com/category/dentures/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/emergency-dentist/",
+    "url": "https://theburlingtondentist.com/category/emergency-dentist/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/general-dentistry/",
+    "url": "https://theburlingtondentist.com/category/general-dentistry/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/general-dentistry/page/2/",
+    "url": "https://theburlingtondentist.com/category/general-dentistry/page/2/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/category/general-dentistry/page/3/",
+    "url": "https://theburlingtondentist.com/category/general-dentistry/page/3/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/category/general-dentistry/page/4/",
+    "url": "https://theburlingtondentist.com/category/general-dentistry/page/4/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/category/general-dentistry/page/5/",
+    "url": "https://theburlingtondentist.com/category/general-dentistry/page/5/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/category/invisalign-clear-aligners/",
+    "url": "https://theburlingtondentist.com/category/invisalign-clear-aligners/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/pediatric-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/category/pediatric-sleep-apnea/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/pediatric-sleep-apnea/page/2/",
+    "url": "https://theburlingtondentist.com/category/pediatric-sleep-apnea/page/2/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/category/pediatric-sleep-apnea/page/3/",
+    "url": "https://theburlingtondentist.com/category/pediatric-sleep-apnea/page/3/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/category/preventative-care/",
+    "url": "https://theburlingtondentist.com/category/preventative-care/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/restorative-dentistry/",
+    "url": "https://theburlingtondentist.com/category/restorative-dentistry/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/snoring-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/category/snoring-sleep-apnea/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/teeth-whitening/",
+    "url": "https://theburlingtondentist.com/category/teeth-whitening/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/tmj/",
+    "url": "https://theburlingtondentist.com/category/tmj/",
+    "template": "Archive"
+  },
+  {
+    "path": "/category/tmj/page/2/",
+    "url": "https://theburlingtondentist.com/category/tmj/page/2/",
+    "template": "Archive pagination"
+  },
+  {
+    "path": "/cavity-filling-burlington-ct/",
+    "url": "https://theburlingtondentist.com/cavity-filling-burlington-ct/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/cavity-problems/",
+    "url": "https://theburlingtondentist.com/cavity-problems/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/childhood-sleep-apnea-risks-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/childhood-sleep-apnea-risks-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/childhood-snoring-causes-why-parents-shouldnt-ignore-it/",
+    "url": "https://theburlingtondentist.com/childhood-snoring-causes-why-parents-shouldnt-ignore-it/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/chronic-allergies-and-airway-health-the-hidden-connection/",
+    "url": "https://theburlingtondentist.com/chronic-allergies-and-airway-health-the-hidden-connection/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/common-dental-emergency-symptoms-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/common-dental-emergency-symptoms-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/comprehensive-emergency-dentist-services-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/comprehensive-emergency-dentist-services-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/contact-us/",
+    "url": "https://theburlingtondentist.com/contact-us/",
+    "template": "Contact"
+  },
+  {
+    "path": "/cosmetic-dentistry-burlington-ct/",
+    "url": "https://theburlingtondentist.com/cosmetic-dentistry-burlington-ct/",
+    "template": "Service hub"
+  },
+  {
+    "path": "/cost-of-dental-implants-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/cost-of-dental-implants-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/cpap-alternatives-near-hartford-ct/",
+    "url": "https://theburlingtondentist.com/cpap-alternatives-near-hartford-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/cracked-tooth/",
+    "url": "https://theburlingtondentist.com/cracked-tooth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/crooked-teeth-and-your-airway-the-connection/",
+    "url": "https://theburlingtondentist.com/crooked-teeth-and-your-airway-the-connection/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/daytime-fatigue-in-kids-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/daytime-fatigue-in-kids-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-cleaning-costs-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/dental-cleaning-costs-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-hygiene/",
+    "url": "https://theburlingtondentist.com/dental-hygiene/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-implant-procedure-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/dental-implant-procedure-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-implants-let-you-smile-again/",
+    "url": "https://theburlingtondentist.com/dental-implants-let-you-smile-again/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-implants-the-most-advanced-way-to-rebuild-your-smile/",
+    "url": "https://theburlingtondentist.com/dental-implants-the-most-advanced-way-to-rebuild-your-smile/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-implants-to-save-your-teeth/",
+    "url": "https://theburlingtondentist.com/dental-implants-to-save-your-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-insurance-makes-dental-care-more-affordable/",
+    "url": "https://theburlingtondentist.com/dental-insurance-makes-dental-care-more-affordable/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dental-pretreatment-assessments-for-oral-appliance-therapy-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/dental-pretreatment-assessments-for-oral-appliance-therapy-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/diabetes-and-your-smile/",
+    "url": "https://theburlingtondentist.com/diabetes-and-your-smile/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/does-dental-insurance-cover-dental-implants-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/does-dental-insurance-cover-dental-implants-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/dry-mouth-how-to-keep-your-oral-health-flowing/",
+    "url": "https://theburlingtondentist.com/dry-mouth-how-to-keep-your-oral-health-flowing/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/emergency-dental-care-options-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/emergency-dental-care-options-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/emergency-dental-procedures-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/emergency-dental-procedures-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/emergency-dentist/",
+    "url": "https://theburlingtondentist.com/emergency-dentist/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/enlarged-tonsils-snoring-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/enlarged-tonsils-snoring-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/examining-your-tongue/",
+    "url": "https://theburlingtondentist.com/examining-your-tongue/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/exploring-natural-and-organic-teeth-whitening-options-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/exploring-natural-and-organic-teeth-whitening-options-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/flossy-tips/",
+    "url": "https://theburlingtondentist.com/flossy-tips/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/fluoride-treatments/",
+    "url": "https://theburlingtondentist.com/fluoride-treatments/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/fun-facts-about-teeth/",
+    "url": "https://theburlingtondentist.com/fun-facts-about-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/general-dentistry-burlington-ct/",
+    "url": "https://theburlingtondentist.com/general-dentistry-burlington-ct/",
+    "template": "Service hub"
+  },
+  {
+    "path": "/hairloss-treatment-burlington-ct-with-alma-ted/",
+    "url": "https://theburlingtondentist.com/hairloss-treatment-burlington-ct-with-alma-ted/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/healthy-teeth-at-any-age/",
+    "url": "https://theburlingtondentist.com/healthy-teeth-at-any-age/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/help-cure-bad-breath/",
+    "url": "https://theburlingtondentist.com/help-cure-bad-breath/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/help-prevent-the-dangers-of-tooth-decay/",
+    "url": "https://theburlingtondentist.com/help-prevent-the-dangers-of-tooth-decay/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-do-you-care-for-and-clean-invisalign-aligners/",
+    "url": "https://theburlingtondentist.com/how-do-you-care-for-and-clean-invisalign-aligners/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-jaw-injuries-lead-to-tmj-disorders/",
+    "url": "https://theburlingtondentist.com/how-jaw-injuries-lead-to-tmj-disorders/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-long-does-invisalign-take-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/how-long-does-invisalign-take-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/how-take-home-whitening-kits-work-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/how-take-home-whitening-kits-work-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-to-brush-your-teeth/",
+    "url": "https://theburlingtondentist.com/how-to-brush-your-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-to-care-for-your-invisalign-aligners-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/how-to-care-for-your-invisalign-aligners-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/how-to-identify-sleep-disorders-in-children-for-parents/",
+    "url": "https://theburlingtondentist.com/how-to-identify-sleep-disorders-in-children-for-parents/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-to-prevent-cavities-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/how-to-prevent-cavities-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/how-to-stop-snoring-guide/",
+    "url": "https://theburlingtondentist.com/how-to-stop-snoring-guide/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/identifying-and-managing-tooth-abscess-symptoms/",
+    "url": "https://theburlingtondentist.com/identifying-and-managing-tooth-abscess-symptoms/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/in-office-teeth-whitening-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/in-office-teeth-whitening-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/in-office-teeth-whitening-the-fast-track-to-a-brighter-smile-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/in-office-teeth-whitening-the-fast-track-to-a-brighter-smile-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/in-the-news/",
+    "url": "https://theburlingtondentist.com/in-the-news/",
+    "template": "Media hub"
+  },
+  {
+    "path": "/invisalign-questionnaire/",
+    "url": "https://theburlingtondentist.com/invisalign-questionnaire/",
+    "template": "Questionnaire"
+  },
+  {
+    "path": "/invisalign-vs-traditional-braces-which-is-right-for-you/",
+    "url": "https://theburlingtondentist.com/invisalign-vs-traditional-braces-which-is-right-for-you/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/is-pediatric-sleep-apnea-serious/",
+    "url": "https://theburlingtondentist.com/is-pediatric-sleep-apnea-serious/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/is-sedation-dentistry-safe-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/is-sedation-dentistry-safe-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/is-tmj-curable/",
+    "url": "https://theburlingtondentist.com/is-tmj-curable/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/keep-decay-away/",
+    "url": "https://theburlingtondentist.com/keep-decay-away/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/kids-brushing-their-teeth/",
+    "url": "https://theburlingtondentist.com/kids-brushing-their-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/library/",
+    "url": "https://theburlingtondentist.com/library/",
+    "template": "Education index"
+  },
+  {
+    "path": "/library/amalgam-fillings/",
+    "url": "https://theburlingtondentist.com/library/amalgam-fillings/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/bad-breath-halitosis/",
+    "url": "https://theburlingtondentist.com/library/bad-breath-halitosis/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/brushing-your-teeth/",
+    "url": "https://theburlingtondentist.com/library/brushing-your-teeth/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/composite-or-tooth-colored-fillings/",
+    "url": "https://theburlingtondentist.com/library/composite-or-tooth-colored-fillings/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/crown-lengthening/",
+    "url": "https://theburlingtondentist.com/library/crown-lengthening/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/dental-bonding/",
+    "url": "https://theburlingtondentist.com/library/dental-bonding/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/dental-cleanings-and-oral-hygiene/",
+    "url": "https://theburlingtondentist.com/library/dental-cleanings-and-oral-hygiene/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/dental-crowns-or-caps/",
+    "url": "https://theburlingtondentist.com/library/dental-crowns-or-caps/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/dental-exams/",
+    "url": "https://theburlingtondentist.com/library/dental-exams/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/dental-implants/",
+    "url": "https://theburlingtondentist.com/library/dental-implants/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/dry-mouth/",
+    "url": "https://theburlingtondentist.com/library/dry-mouth/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/fixed-bridgework/",
+    "url": "https://theburlingtondentist.com/library/fixed-bridgework/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/full-or-partial-dentures/",
+    "url": "https://theburlingtondentist.com/library/full-or-partial-dentures/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/how-to-floss-your-teeth/",
+    "url": "https://theburlingtondentist.com/library/how-to-floss-your-teeth/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/inlays-onlays/",
+    "url": "https://theburlingtondentist.com/library/inlays-onlays/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/invisalign/",
+    "url": "https://theburlingtondentist.com/library/invisalign/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/malocclusion/",
+    "url": "https://theburlingtondentist.com/library/malocclusion/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/mouth-ulcers/",
+    "url": "https://theburlingtondentist.com/library/mouth-ulcers/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/non-surgical-periodontal-treatment/",
+    "url": "https://theburlingtondentist.com/library/non-surgical-periodontal-treatment/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/oral-cancer/",
+    "url": "https://theburlingtondentist.com/library/oral-cancer/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/osseous-grafts-or-bone-grafts/",
+    "url": "https://theburlingtondentist.com/library/osseous-grafts-or-bone-grafts/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/periodic-fluoride-treatments/",
+    "url": "https://theburlingtondentist.com/library/periodic-fluoride-treatments/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/periodontal-gum-disease/",
+    "url": "https://theburlingtondentist.com/library/periodontal-gum-disease/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/periodontal-surgery/",
+    "url": "https://theburlingtondentist.com/library/periodontal-surgery/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/root-canal-therapy/",
+    "url": "https://theburlingtondentist.com/library/root-canal-therapy/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/soft-tissue-grafts-or-gum-grafts/",
+    "url": "https://theburlingtondentist.com/library/soft-tissue-grafts-or-gum-grafts/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/teeth-whitening/",
+    "url": "https://theburlingtondentist.com/library/teeth-whitening/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/the-application-of-dental-sealants/",
+    "url": "https://theburlingtondentist.com/library/the-application-of-dental-sealants/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/the-importance-of-preventive-dental-care/",
+    "url": "https://theburlingtondentist.com/library/the-importance-of-preventive-dental-care/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/tmj-disorders/",
+    "url": "https://theburlingtondentist.com/library/tmj-disorders/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/tooth-decay/",
+    "url": "https://theburlingtondentist.com/library/tooth-decay/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/toothaches/",
+    "url": "https://theburlingtondentist.com/library/toothaches/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/traumatic-injuries/",
+    "url": "https://theburlingtondentist.com/library/traumatic-injuries/",
+    "template": "Education article"
+  },
+  {
+    "path": "/library/veneers/",
+    "url": "https://theburlingtondentist.com/library/veneers/",
+    "template": "Education article"
+  },
+  {
+    "path": "/lifestyle-changes-pediatric-sleep-apnea-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/lifestyle-changes-pediatric-sleep-apnea-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/lost-a-filling-or-crown-what-to-do-next/",
+    "url": "https://theburlingtondentist.com/lost-a-filling-or-crown-what-to-do-next/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/mad-titration-fine-tuning-your-oral-appliance-for-better-sleep-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/mad-titration-fine-tuning-your-oral-appliance-for-better-sleep-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/maintaining-a-radiant-smile/",
+    "url": "https://theburlingtondentist.com/maintaining-a-radiant-smile/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/maintaining-whitened-teeth-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/maintaining-whitened-teeth-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/managing-a-dental-emergency/",
+    "url": "https://theburlingtondentist.com/managing-a-dental-emergency/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/managing-dental-emergencies-during-pregnancy/",
+    "url": "https://theburlingtondentist.com/managing-dental-emergencies-during-pregnancy/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/managing-dental-emergencies-in-children/",
+    "url": "https://theburlingtondentist.com/managing-dental-emergencies-in-children/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/mandibular-advancement-devices-explained-for-osa-patients-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/mandibular-advancement-devices-explained-for-osa-patients-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/mouthwash/",
+    "url": "https://theburlingtondentist.com/mouthwash/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/myofunctional-therapy-children-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/myofunctional-therapy-children-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/myofunctional-therapy-sleep-apnea-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/myofunctional-therapy-sleep-apnea-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/natural-or-at-home-treatments-for-pediatric-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/natural-or-at-home-treatments-for-pediatric-sleep-apnea/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/natural-teeth-whitening-methods-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/natural-teeth-whitening-methods-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/navigating-emergency-dental-insurance-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/navigating-emergency-dental-insurance-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/navigating-medical-insurance-for-dental-sleep-apnea-appliances-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/navigating-medical-insurance-for-dental-sleep-apnea-appliances-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/oral-care-for-the-family/",
+    "url": "https://theburlingtondentist.com/oral-care-for-the-family/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/overall-oral-health/",
+    "url": "https://theburlingtondentist.com/overall-oral-health/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/pediatric-sleep-apnea-complications/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea-complications/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/pediatric-sleep-apnea-dental-interventions-for-children-with-osa-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea-dental-interventions-for-children-with-osa-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/pediatric-sleep-apnea-diagnosis/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea-diagnosis/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/pediatric-sleep-apnea-prevention/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea-prevention/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/pediatric-sleep-apnea-symptoms/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea-symptoms/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/pediatric-sleep-apnea-treatment-options/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea-treatment-options/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/pediatric-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-apnea/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/pediatric-sleep-disorders-burlington-ct/",
+    "url": "https://theburlingtondentist.com/pediatric-sleep-disorders-burlington-ct/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/pixelpeel-laser-peel-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/pixelpeel-laser-peel-in-burlington-ct/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/positional-therapy-as-a-solution-for-sleep-apnea-challenges/",
+    "url": "https://theburlingtondentist.com/positional-therapy-as-a-solution-for-sleep-apnea-challenges/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/preventative-care/",
+    "url": "https://theburlingtondentist.com/preventative-care/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/preventing-dental-emergencies-changes-for-a-healthier-smile/",
+    "url": "https://theburlingtondentist.com/preventing-dental-emergencies-changes-for-a-healthier-smile/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/privacy-policy/",
+    "url": "https://theburlingtondentist.com/privacy-policy/",
+    "template": "Legal"
+  },
+  {
+    "path": "/professional-teeth-whitening/",
+    "url": "https://theburlingtondentist.com/professional-teeth-whitening/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/prompt-response-to-dental-emergencies-makes-all-the-difference/",
+    "url": "https://theburlingtondentist.com/prompt-response-to-dental-emergencies-makes-all-the-difference/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/recognizing-common-signs-of-child-sleep-apnea-early/",
+    "url": "https://theburlingtondentist.com/recognizing-common-signs-of-child-sleep-apnea-early/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/recognizing-sleep-apnea-symptoms-in-children-made-easy/",
+    "url": "https://theburlingtondentist.com/recognizing-sleep-apnea-symptoms-in-children-made-easy/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/regain-confidence-with-dental-implants/",
+    "url": "https://theburlingtondentist.com/regain-confidence-with-dental-implants/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/relief-for-your-toothache/",
+    "url": "https://theburlingtondentist.com/relief-for-your-toothache/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/request-appointment/",
+    "url": "https://theburlingtondentist.com/request-appointment/",
+    "template": "Appointment"
+  },
+  {
+    "path": "/responding-to-dental-emergencies-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/responding-to-dental-emergencies-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/restless-sleep-in-children-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/restless-sleep-in-children-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/restorative-dentistry-burlington-ct/",
+    "url": "https://theburlingtondentist.com/restorative-dentistry-burlington-ct/",
+    "template": "Service hub"
+  },
+  {
+    "path": "/risk-factors-newborn-sleep-apnea-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/risk-factors-newborn-sleep-apnea-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/root-canals-are-effective-at-saving-teeth/",
+    "url": "https://theburlingtondentist.com/root-canals-are-effective-at-saving-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/schedule-online/",
+    "url": "https://theburlingtondentist.com/schedule-online/",
+    "template": "Legacy scheduling"
+  },
+  {
+    "path": "/screening-questionnaires-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/screening-questionnaires-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sedation-dentistry-takes-the-fear/",
+    "url": "https://theburlingtondentist.com/sedation-dentistry-takes-the-fear/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/services/",
+    "url": "https://theburlingtondentist.com/services/",
+    "template": "Service hub"
+  },
+  {
+    "path": "/services/carivu/",
+    "url": "https://theburlingtondentist.com/services/carivu/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/crowns-caps/",
+    "url": "https://theburlingtondentist.com/services/crowns-caps/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/dental-bonding-contouring/",
+    "url": "https://theburlingtondentist.com/services/dental-bonding-contouring/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/dental-sealants/",
+    "url": "https://theburlingtondentist.com/services/dental-sealants/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/dentures/",
+    "url": "https://theburlingtondentist.com/services/dentures/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/digital-radiography/",
+    "url": "https://theburlingtondentist.com/services/digital-radiography/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/emergency-treatment/",
+    "url": "https://theburlingtondentist.com/services/emergency-treatment/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/emface/",
+    "url": "https://theburlingtondentist.com/services/emface/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/emsella/",
+    "url": "https://theburlingtondentist.com/services/emsella/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/exion/",
+    "url": "https://theburlingtondentist.com/services/exion/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/extractions/",
+    "url": "https://theburlingtondentist.com/services/extractions/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/implant-dentistry/",
+    "url": "https://theburlingtondentist.com/services/implant-dentistry/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/invisalign/",
+    "url": "https://theburlingtondentist.com/services/invisalign/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/laser-dentistry/",
+    "url": "https://theburlingtondentist.com/services/laser-dentistry/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/mouth-guards/",
+    "url": "https://theburlingtondentist.com/services/mouth-guards/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/nutritional-counseling/",
+    "url": "https://theburlingtondentist.com/services/nutritional-counseling/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/pediatric-dentistry/",
+    "url": "https://theburlingtondentist.com/services/pediatric-dentistry/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/periodontal-treatment/",
+    "url": "https://theburlingtondentist.com/services/periodontal-treatment/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/root-canal/",
+    "url": "https://theburlingtondentist.com/services/root-canal/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/scaling-root-planing/",
+    "url": "https://theburlingtondentist.com/services/scaling-root-planing/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/sedation-dentistry/",
+    "url": "https://theburlingtondentist.com/services/sedation-dentistry/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/simple-oral-surgery/",
+    "url": "https://theburlingtondentist.com/services/simple-oral-surgery/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/sleep-apnea/",
+    "url": "https://theburlingtondentist.com/services/sleep-apnea/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/snoring-appliances/",
+    "url": "https://theburlingtondentist.com/services/snoring-appliances/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/teeth-whitening/",
+    "url": "https://theburlingtondentist.com/services/teeth-whitening/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/tmj/",
+    "url": "https://theburlingtondentist.com/services/tmj/",
+    "template": "TMJ specialty"
+  },
+  {
+    "path": "/services/veneers/",
+    "url": "https://theburlingtondentist.com/services/veneers/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/services/vivaer/",
+    "url": "https://theburlingtondentist.com/services/vivaer/",
+    "template": "Service detail"
+  },
+  {
+    "path": "/signs-of-pediatric-sleep-apnea-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/signs-of-pediatric-sleep-apnea-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/signs-of-sleep-apnea-in-newborns-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/signs-of-sleep-apnea-in-newborns-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/skipping-pro-cleanings/",
+    "url": "https://theburlingtondentist.com/skipping-pro-cleanings/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sleep-apnea-and-tmj-connection-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-and-tmj-connection-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sleep-apnea-cost-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-cost-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sleep-apnea-diagnosis-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-diagnosis-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/sleep-apnea-in-children-natural-treatment-options/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-in-children-natural-treatment-options/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/sleep-apnea-management/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-management/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/sleep-apnea-symptoms-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-symptoms-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sleep-apnea-treatment-alternatives-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatment-alternatives-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/sleep-apnea-treatment-options-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatment-options-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/sleep-apnea-treatments-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sleep-apnea-treatments-in-hartford-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-in-hartford-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-avon-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-avon-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-bristol-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-bristol-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-canton-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-canton-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-farmington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-farmington-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-harwinton-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-harwinton-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-thomaston-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-thomaston-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-apnea-treatments-near-torrington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-apnea-treatments-near-torrington-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/sleep-show/",
+    "url": "https://theburlingtondentist.com/sleep-show/",
+    "template": "Media hub"
+  },
+  {
+    "path": "/sleep-study-for-children-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/sleep-study-for-children-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/snoring-in-children-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/snoring-in-children-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/soothe-the-pain-effective-toothache-relief-strategies/",
+    "url": "https://theburlingtondentist.com/soothe-the-pain-effective-toothache-relief-strategies/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/specials/",
+    "url": "https://theburlingtondentist.com/specials/",
+    "template": "Specials"
+  },
+  {
+    "path": "/step-by-step-guide-to-the-invisalign-process-what-to-expect/",
+    "url": "https://theburlingtondentist.com/step-by-step-guide-to-the-invisalign-process-what-to-expect/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/stress-induced-tmj-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/stress-induced-tmj-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tag/add-adhd/",
+    "url": "https://theburlingtondentist.com/tag/add-adhd/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/adhd/",
+    "url": "https://theburlingtondentist.com/tag/adhd/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/airway/",
+    "url": "https://theburlingtondentist.com/tag/airway/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/bed-wetting/",
+    "url": "https://theburlingtondentist.com/tag/bed-wetting/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/bedwetting/",
+    "url": "https://theburlingtondentist.com/tag/bedwetting/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/braces/",
+    "url": "https://theburlingtondentist.com/tag/braces/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/breathing-disorder/",
+    "url": "https://theburlingtondentist.com/tag/breathing-disorder/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/burlington-dentist/",
+    "url": "https://theburlingtondentist.com/tag/burlington-dentist/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/clear-aligners/",
+    "url": "https://theburlingtondentist.com/tag/clear-aligners/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/clear-braces/",
+    "url": "https://theburlingtondentist.com/tag/clear-braces/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/cpap-machine/",
+    "url": "https://theburlingtondentist.com/tag/cpap-machine/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/cpap/",
+    "url": "https://theburlingtondentist.com/tag/cpap/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/crooked-teeth/",
+    "url": "https://theburlingtondentist.com/tag/crooked-teeth/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/dentist-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tag/dentist-in-burlington-ct/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/inspire-sleep/",
+    "url": "https://theburlingtondentist.com/tag/inspire-sleep/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/invisalign/",
+    "url": "https://theburlingtondentist.com/tag/invisalign/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/mandibular-advancement-device/",
+    "url": "https://theburlingtondentist.com/tag/mandibular-advancement-device/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/odo-system/",
+    "url": "https://theburlingtondentist.com/tag/odo-system/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/on-demand-orthodontist/",
+    "url": "https://theburlingtondentist.com/tag/on-demand-orthodontist/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/orthodontist/",
+    "url": "https://theburlingtondentist.com/tag/orthodontist/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/osa/",
+    "url": "https://theburlingtondentist.com/tag/osa/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/pediatric-sleep-apnea/",
+    "url": "https://theburlingtondentist.com/tag/pediatric-sleep-apnea/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/sleep-apnea-hartford-ct/",
+    "url": "https://theburlingtondentist.com/tag/sleep-apnea-hartford-ct/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/sleep-apnea/",
+    "url": "https://theburlingtondentist.com/tag/sleep-apnea/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/sleep-disordered-breathing/",
+    "url": "https://theburlingtondentist.com/tag/sleep-disordered-breathing/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/snoring-treatment-hartford-ct/",
+    "url": "https://theburlingtondentist.com/tag/snoring-treatment-hartford-ct/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/snoring/",
+    "url": "https://theburlingtondentist.com/tag/snoring/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/teeth-grinding/",
+    "url": "https://theburlingtondentist.com/tag/teeth-grinding/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tag/vivos/",
+    "url": "https://theburlingtondentist.com/tag/vivos/",
+    "template": "Archive"
+  },
+  {
+    "path": "/tartar/",
+    "url": "https://theburlingtondentist.com/tartar/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/teeth-grinding-bruxism-burlington-ct/",
+    "url": "https://theburlingtondentist.com/teeth-grinding-bruxism-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/teeth-stains/",
+    "url": "https://theburlingtondentist.com/teeth-stains/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/teeth-whitening-cost-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/teeth-whitening-cost-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/teeth-whitening-simple-safe-and-effective/",
+    "url": "https://theburlingtondentist.com/teeth-whitening-simple-safe-and-effective/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/terms-conditions/",
+    "url": "https://theburlingtondentist.com/terms-conditions/",
+    "template": "Legal"
+  },
+  {
+    "path": "/testimonials-from-our-patients/",
+    "url": "https://theburlingtondentist.com/testimonials-from-our-patients/",
+    "template": "Testimonials"
+  },
+  {
+    "path": "/the-best-dentist-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/the-best-dentist-in-burlington-ct/",
+    "template": "Local landing"
+  },
+  {
+    "path": "/the-importance-of-routine-dental-care/",
+    "url": "https://theburlingtondentist.com/the-importance-of-routine-dental-care/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/the-importance-of-sleep-studies-in-managing-child-apnea/",
+    "url": "https://theburlingtondentist.com/the-importance-of-sleep-studies-in-managing-child-apnea/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/the-odo-system-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/the-odo-system-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/the-right-toothbrush/",
+    "url": "https://theburlingtondentist.com/the-right-toothbrush/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/timely-action-is-crucial-for-dental-trauma-recovery/",
+    "url": "https://theburlingtondentist.com/timely-action-is-crucial-for-dental-trauma-recovery/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tmd-physical-therapy-benefits-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tmd-physical-therapy-benefits-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tmj-and-sleep-disorders-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tmj-and-sleep-disorders-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/tmj-botox-overview-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tmj-botox-overview-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/tmj-cost-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tmj-cost-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tmj-massage-therapy-techniques-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tmj-massage-therapy-techniques-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tmj-medical-treatment-when-to-seek-professional-care/",
+    "url": "https://theburlingtondentist.com/tmj-medical-treatment-when-to-seek-professional-care/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tmj-pain-management-strategies-in-bulington-ct/",
+    "url": "https://theburlingtondentist.com/tmj-pain-management-strategies-in-bulington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/tmj-pain-relief-techniques-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/tmj-pain-relief-techniques-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/tmj-treatment-options/",
+    "url": "https://theburlingtondentist.com/tmj-treatment-options/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/tongue-scraping/",
+    "url": "https://theburlingtondentist.com/tongue-scraping/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/types-of-dental-sedation-available-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/types-of-dental-sedation-available-in-burlington-ct/",
+    "template": "Topic guide"
+  },
+  {
+    "path": "/types-of-teeth/",
+    "url": "https://theburlingtondentist.com/types-of-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/understanding-bruxism-and-tmj-strategies-for-jaw-health/",
+    "url": "https://theburlingtondentist.com/understanding-bruxism-and-tmj-strategies-for-jaw-health/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/understanding-urgent-vs-emergency-dental-care/",
+    "url": "https://theburlingtondentist.com/understanding-urgent-vs-emergency-dental-care/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/veneers-are-all-about-creating-beautiful-smiles/",
+    "url": "https://theburlingtondentist.com/veneers-are-all-about-creating-beautiful-smiles/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/vivos-sleep-apnea-treatment/",
+    "url": "https://theburlingtondentist.com/vivos-sleep-apnea-treatment/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/what-are-the-symptoms-of-tmj-disorder/",
+    "url": "https://theburlingtondentist.com/what-are-the-symptoms-of-tmj-disorder/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/what-is-the-best-treatment-for-tmj/",
+    "url": "https://theburlingtondentist.com/what-is-the-best-treatment-for-tmj/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/what-is-tmj-disorder-and-what-causes-it/",
+    "url": "https://theburlingtondentist.com/what-is-tmj-disorder-and-what-causes-it/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/whitening-toothpaste-in-burlington-ct/",
+    "url": "https://theburlingtondentist.com/whitening-toothpaste-in-burlington-ct/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/wisdom-teeth/",
+    "url": "https://theburlingtondentist.com/wisdom-teeth/",
+    "template": "Blog article"
+  },
+  {
+    "path": "/your-lifeline-in-a-crisis-the-role-of-emergency-dental-clinics/",
+    "url": "https://theburlingtondentist.com/your-lifeline-in-a-crisis-the-role-of-emergency-dental-clinics/",
+    "template": "Blog article"
+  }
+]

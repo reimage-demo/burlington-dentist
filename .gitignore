@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+
+/dist/
+/appointment-prototype/
+/CONTENT-INVENTORY.md
+/PORTAL-DESIGN.md
