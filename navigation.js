@@ -25,7 +25,43 @@ document.addEventListener('keydown', event => {
 header.addEventListener('focusout', event => {
   if (!header.contains(event.relatedTarget)) setOpen(false);
 });
-window.matchMedia('(max-width: 840px)').addEventListener('change', () => setOpen(false));
+const mobileMenu = window.matchMedia('(max-width: 840px)');
+mobileMenu.addEventListener('change', () => setOpen(false));
+
+function addProfileNavigation() {
+  const profiles = document.createElement('nav');
+  profiles.className = 'profile-links';
+  profiles.setAttribute('aria-label', 'Practice profiles');
+  const icons = {
+    Facebook: 'facebook-f',
+    Instagram: 'instagram',
+    YouTube: 'youtube',
+    'Google Maps': 'google',
+    Yelp: 'yelp'
+  };
+  const assetRoot = new URL('.', document.currentScript.src);
+  for (const source of document.querySelectorAll('.footer-social a')) {
+    const name = source.textContent.trim();
+    if (!icons[name]) continue;
+    const link = document.createElement('a');
+    link.href = source.href;
+    link.title = name;
+    link.setAttribute('aria-label', name);
+    const icon = document.createElement('span');
+    icon.style.maskImage = `url("${new URL('assets/social-' + icons[name] + '.svg', assetRoot)}")`;
+    link.append(icon);
+    profiles.append(link);
+  }
+  if (!profiles.childElementCount) return;
+  function placeProfiles() {
+    if (mobileMenu.matches) menu.append(profiles);
+    else header.before(profiles);
+  }
+  placeProfiles();
+  mobileMenu.addEventListener('change', placeProfiles);
+}
+
+addProfileNavigation();
 
 function enableScrollReveal() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
