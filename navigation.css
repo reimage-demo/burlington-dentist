@@ -120,7 +120,9 @@
 .site-header { position: relative; z-index: 5; }
 .site-header .nav-toggle, .site-header .mobile-action { display: none; }
 @media (max-width: 840px) {
-  .site-header.has-menu { flex-wrap: nowrap; min-height: 76px; }
+  html { --mobile-header-height: 76px; scroll-padding-top: calc(var(--mobile-header-height) + .75rem); }
+  .site-header { position: sticky; top: 0; }
+  .site-header.has-menu { flex-wrap: nowrap; min-height: var(--mobile-header-height); }
   .has-menu > .phone { display: none; }
   .site-header.has-menu .nav-toggle {
     display: inline-grid; place-items: center; margin-left: auto; width: 44px; height: 44px;
@@ -128,7 +130,7 @@
   }
   .site-header.has-menu .primary-nav {
     display: none; position: absolute; inset: 100% 0 auto; width: 100%; box-sizing: border-box;
-    max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100dvh - var(--mobile-header-height)); overflow-y: auto; overscroll-behavior: contain;
     padding: 8px 4% 20px; background: white; border-bottom: 1px solid var(--ink);
     flex-flow: column nowrap; align-items: stretch; justify-content: start; gap: 4px;
   }
