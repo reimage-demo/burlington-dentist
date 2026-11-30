@@ -163,3 +163,41 @@
 }
 
 .footer-contact img { width: 176px; max-width: 100%; height: auto; }
+
+.profile-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-inline: var(--margin);
+  background: #f1f6fb;
+  color: var(--ink);
+}
+.profile-links a {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  color: inherit;
+}
+.profile-links a:hover, .profile-links a:focus-visible { color: var(--link); }
+.profile-links span {
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: contain;
+  forced-color-adjust: none;
+}
+@media (forced-colors: active) {
+  .profile-links span { background: LinkText; }
+}
+@media (max-width: 840px) {
+  .primary-nav .profile-links {
+    justify-content: flex-start;
+    padding: 8px 0 0;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .primary-nav .profile-links a { width: 44px; height: 44px; padding: 0; }
+}
