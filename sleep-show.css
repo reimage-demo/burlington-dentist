@@ -1,0 +1,27 @@
+.sleep-show { padding: var(--section-space) var(--margin); }
+.show-intro { padding-bottom: clamp(1.5rem,3vw,2.75rem); }
+.show-intro h1 { font-size: clamp(3rem,6vw,6rem); }
+.show-intro p { margin: .45rem 0; max-width: 65ch; }
+.show-host { font-size: clamp(1.2rem,2vw,1.55rem); font-weight: 600; }
+.show-intro .airtime { margin-top: 1.1rem; color: var(--muted); }
+.episode { display: grid; grid-template-columns: minmax(0, 30%) minmax(0,1fr); gap: clamp(1.5rem,4vw,4rem); align-items: center; padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.episode.featured { grid-template-columns: minmax(0,52%) minmax(0,1fr); padding-block: 1.75rem; border-block: 1px solid var(--line); }
+.episode-art { display: block; border-radius: clamp(16px,2vw,30px); }
+.episode-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: inherit; }
+.episode-copy { max-width: 57ch; }
+.episode-copy h2 { font-size: clamp(1.7rem,3vw,3rem); }
+.episode-copy h3 { font-size: clamp(1.3rem,2.1vw,2rem); }
+.episode-copy p { margin: .8rem 0 1rem; }
+.episode-copy .featured-label { margin: 0 0 .65rem; font-weight: 600; color: var(--link); }
+.episode-watch { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-weight: 600; }
+.library-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .7rem; padding: var(--section-space) 0 1.3rem; }
+.library-heading h2,.show-reference h2,.show-outro h2 { font-size: clamp(1.6rem,3vw,2.55rem); }
+.show-reference,.show-outro { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: var(--section-space); margin-top: 1rem; }
+.show-reference h2,.show-outro h2 { margin-bottom: 1rem; }
+.show-reference details { border-bottom: 0; }
+.show-reference details p { margin: .7rem 0 0; }
+@media (max-width:700px) {
+  .episode,.episode.featured,.show-reference,.show-outro { grid-template-columns: minmax(0,1fr); gap: 1.15rem; }
+  .episode-copy p { margin-bottom: .4rem; }
+  .show-reference,.show-outro { gap: 2rem; }
+}

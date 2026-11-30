@@ -133,7 +133,9 @@ def render(p):
 
 
 if __name__=='__main__':
-    for record in DATA.values():render(record)
+    for record in DATA.values():
+        if record["path"] != "/sleep-show/":  # Custom episode layout is maintained directly.
+            render(record)
     sitemap=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9',attrib={'xmlns:image':'http://www.google.com/schemas/sitemap-image/1.1'})
     for path in ['/',*sorted(DATA)]:
         if 'noindex' in DATA.get(path,{}).get('robots',''):continue
