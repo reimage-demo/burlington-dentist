@@ -1,67 +1,112 @@
-const header = document.querySelector('.site-header');
-const toggle = header.querySelector('.nav-toggle');
-const menu = document.getElementById('main-navigation');
+const assetRoot = new URL('.', document.currentScript.src);
+const mobileMenu = window.matchMedia('(max-width: 64rem)');
 
-function setOpen(open) {
-  header.classList.toggle('nav-open', open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-}
-
-header.classList.add('has-menu');
-toggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
-menu.addEventListener('click', event => {
-  if (event.target.closest('a')) setOpen(false);
-});
-document.addEventListener('click', event => {
-  if (!header.contains(event.target)) setOpen(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('nav-open')) {
-    setOpen(false);
-    toggle.focus();
-  }
-});
-header.addEventListener('focusout', event => {
-  if (!header.contains(event.relatedTarget)) setOpen(false);
-});
-const mobileMenu = window.matchMedia('(max-width: 840px)');
-mobileMenu.addEventListener('change', () => setOpen(false));
-
-function addProfileNavigation() {
+function createProfiles() {
   const profiles = document.createElement('nav');
   profiles.className = 'profile-links';
   profiles.setAttribute('aria-label', 'Practice profiles');
-  const icons = {
-    Facebook: 'facebook-f',
-    Instagram: 'instagram',
-    YouTube: 'youtube',
-    'Google Maps': 'google',
-    Yelp: 'yelp'
-  };
-  const assetRoot = new URL('.', document.currentScript.src);
-  for (const source of document.querySelectorAll('.footer-social a')) {
-    const name = source.textContent.trim();
-    if (!icons[name]) continue;
+  const profilesByPlatform = [
+    ['Instagram', 'instagram', 'https://www.instagram.com/theburlingtonctdentist/'],
+    ['Facebook', 'facebook-f', 'https://www.facebook.com/DrBBrenner/'],
+    ['YouTube', 'youtube', 'https://www.youtube.com/@BethaneyBrennerDMD'],
+    ['Google Maps', 'google', 'https://www.google.com/maps/place/?q=place_id:ChIJOT3dvJKk54kRzEq1qJ1ZjSE'],
+    ['Yelp', 'yelp', 'https://www.yelp.com/biz/bethaney-b-brenner-dmd-burlington']
+  ];
+  for (const [name, file, url] of profilesByPlatform) {
     const link = document.createElement('a');
-    link.href = source.href;
-    link.title = name;
+    link.href = url;
     link.setAttribute('aria-label', name);
+    link.title = name;
+    link.dataset.mobileHeader = String(['Instagram', 'Facebook', 'YouTube'].includes(name));
     const icon = document.createElement('span');
-    icon.style.maskImage = `url("${new URL('assets/social-' + icons[name] + '.svg', assetRoot)}")`;
+    icon.style.maskImage = `url("${new URL('assets/social-' + file + '.svg', assetRoot)}")`;
     link.append(icon);
     profiles.append(link);
   }
-  if (!profiles.childElementCount) return;
-  function placeProfiles() {
-    if (mobileMenu.matches) menu.append(profiles);
-    else header.before(profiles);
-  }
-  placeProfiles();
-  mobileMenu.addEventListener('change', placeProfiles);
+  return profiles;
 }
 
-addProfileNavigation();
+function initializeHeader(header) {
+  const toggle = header.querySelector('.nav-toggle');
+  const menu = header.querySelector('.primary-nav');
+  const brand = header.querySelector('.brand');
+  brand.setAttribute('aria-label', brand.textContent.trim().replace('Dentist', 'Dentist '));
+  const profiles = createProfiles();
+  header.insertBefore(profiles, header.querySelector('.phone'));
+
+  const dialog = document.createElement('dialog');
+  dialog.id = 'mobile-navigation';
+  dialog.className = 'navigation-dialog';
+  dialog.setAttribute('aria-label', 'Site navigation');
+  toggle.setAttribute('aria-controls', dialog.id);
+  dialog.innerHTML = `<div class="menu-heading">
+    <button type="button" class="menu-close" aria-label="Close navigation" autofocus></button>
+  </div><div class="menu-scroll"><div class="menu-content"></div></div>`;
+  document.body.append(dialog);
+  const heading = dialog.querySelector('.menu-heading');
+  const close = heading.querySelector('.menu-close');
+  const logo = brand.cloneNode(true);
+  heading.prepend(logo);
+  const content = dialog.querySelector('.menu-content');
+  content.append(profiles.cloneNode(true));
+  header.classList.add('has-menu');
+
+  function alignControls() {
+    const rect = toggle.getBoundingClientRect();
+    close.style.left = (rect.left + rect.width / 2) + 'px';
+    close.style.top = (rect.top + rect.height / 2) + 'px';
+    const height = header.getBoundingClientRect().height;
+    document.documentElement.style.setProperty('--mobile-header-height', height + 'px');
+  }
+  const observer = new ResizeObserver(() => {
+    if (mobileMenu.matches) alignControls();
+  });
+  observer.observe(header);
+
+  let scrollX, scrollY;
+  function dismiss() {
+    if (!dialog.open) return;
+    dialog.close();
+    toggle.after(menu);
+    toggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('navigation-locked');
+    if (mobileMenu.matches) toggle.focus({preventScroll: true});
+    window.scrollTo({left: scrollX, top: scrollY, behavior: 'instant'});
+  }
+
+  toggle.addEventListener('click', () => {
+    scrollX = window.scrollX;
+    scrollY = window.scrollY;
+    alignControls();
+    content.prepend(menu);
+    toggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('navigation-locked');
+    dialog.showModal();
+    close.focus({preventScroll: true});
+    dialog.querySelector('.menu-scroll').scrollTop = 0;
+  });
+  close.addEventListener('click', dismiss);
+  dialog.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismiss();
+  });
+  dialog.addEventListener('click', event => {
+    if (event.target.closest('a')) dismiss();
+  });
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const controls = dialog.querySelectorAll('a[href], button');
+    const current = Array.from(controls).indexOf(document.activeElement);
+    const next = (current + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+    event.preventDefault();
+    controls[next].focus();
+  });
+  mobileMenu.addEventListener('change', () => {
+    if (!mobileMenu.matches) dismiss();
+  });
+}
+
+initializeHeader(document.querySelector('.site-header'));
 
 function enableScrollReveal() {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,3 +131,74 @@ function enableScrollReveal() {
   });
 }
 enableScrollReveal();
+
+function initializeFooter() {
+  const mobile = matchMedia('(max-width: 640px)');
+  const sections = document.querySelectorAll('.footer-grid section');
+  function adaptGroups() {
+    sections.forEach((section, index) => {
+      const heading = section.querySelector('h2');
+      const list = section.querySelector('ul');
+      const label = heading.textContent;
+      if (!mobile.matches) {
+        heading.textContent = label;
+        list.hidden = false;
+        return;
+      }
+      const button = document.createElement('button');
+      list.id = 'footer-group-' + index;
+      list.hidden = true;
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', list.id);
+      button.addEventListener('click', () => {
+        list.hidden = !list.hidden;
+        button.setAttribute('aria-expanded', String(!list.hidden));
+      });
+      heading.replaceChildren(button);
+    });
+  }
+  adaptGroups();
+  mobile.addEventListener('change', adaptGroups);
+}
+
+function initializeReviewPreferences() {
+  const key = 'brenner-allow-review-images';
+  const form = document.getElementById('review-preferences');
+  const images = document.querySelectorAll('[data-review-image]');
+  if (!form && !images.length) return;
+
+  function apply() {
+    let allowed = false;
+    try { allowed = localStorage.getItem(key) === 'yes'; } catch { /* Storage is optional. */ }
+    if (form) form.elements.reviewImages.checked = allowed;
+    for (const image of images) {
+      image.hidden = !allowed;
+      if (allowed) image.src = image.dataset.reviewImage;
+      else image.removeAttribute('src');
+    }
+  }
+  apply();
+  window.addEventListener('pageshow', apply);
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === key) apply();
+  });
+  if (form) {
+    form.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const status = form.querySelector('output');
+      try {
+        localStorage.setItem(key, form.elements.reviewImages.checked ? 'yes' : 'no');
+        status.textContent = 'Preference saved on this browser.';
+      } catch {
+        apply();
+        status.textContent = 'Your browser could not save this preference.';
+      }
+    });
+  }
+}
+
+initializeFooter();
+initializeReviewPreferences();

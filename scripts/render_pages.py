@@ -1,5 +1,6 @@
 """Render extracted practice pages into static, crawlable pages at the original URLs."""
 from site_layout import FILES, translate
+from footer import DIRECTORY, shared_footer
 from clean_copy import clean
 import csv
 import json
@@ -18,7 +19,7 @@ MEDIA=json.loads(Path('/tmp/burlington-media.json').read_text()) if Path('/tmp/b
 DATA={p['path']:p for f in Path('/tmp/burlington-pages').glob('*.json') if (p:=json.loads(f.read_text()))}
 TYPES={p['path']:p['template'] for p in json.loads((Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).parent/'page-routes.json').read_text())}
 HEADER=str(HOME.header)
-FOOTER=str(HOME.footer)
+FOOTER=shared_footer()
 
 
 def local(url):
@@ -137,7 +138,7 @@ if __name__=='__main__':
         if record["path"] != "/sleep-show/":  # Custom episode layout is maintained directly.
             render(record)
     sitemap=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9',attrib={'xmlns:image':'http://www.google.com/schemas/sitemap-image/1.1'})
-    for path in ['/',*sorted(DATA)]:
+    for path in ['/', *sorted(DATA), DIRECTORY]:
         if 'noindex' in DATA.get(path,{}).get('robots',''):continue
         entry=SubElement(sitemap,'url');SubElement(entry,'loc').text=ORIGIN+path
         doc=BeautifulSoup(translate((ROOT/FILES[path]).read_text(),path,publishing=True),'lxml')
