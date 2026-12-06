@@ -166,7 +166,7 @@ img[data-review-image][hidden] { display: none; }
   box-sizing: border-box;
   flex: none;
   width: min(84vw, 100%);
-  margin: clamp(12px, calc(10dvh - 38px), 44px) auto 0;
+  margin: 0 auto max(12px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   padding: 4px 0 0;
   color: inherit;
@@ -202,3 +202,6 @@ img[data-review-image][hidden] { display: none; }
   outline: 2px solid var(--link);
   outline-offset: 2px;
 }
+
+#mobile-navigation[open] .menu-content { margin-block: auto 0; padding-bottom: 0; }
+#mobile-navigation[open] .menu-scroll { min-height: 0; padding-bottom: clamp(12px, calc(10dvh - 38px), 44px); }
