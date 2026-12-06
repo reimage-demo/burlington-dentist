@@ -49,6 +49,7 @@ function initializeHeader(header) {
   heading.prepend(logo);
   const content = dialog.querySelector('.menu-content');
   content.append(profiles.cloneNode(true));
+  content.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   header.classList.add('has-menu');
 
   function alignControls() {
