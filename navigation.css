@@ -231,13 +231,15 @@ img[data-review-image][hidden] { display: none; }
   .site-header.has-menu {column-gap:8px}
 }
 
-/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+/* Match the flat pointer-hover state of RentMeCT's desktop social links. */
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
-  :is(.site-header .primary-nav a):hover:not(:focus-visible) {
-    color: var(--link, #53368c) !important;
+  :is(.site-header .profile-links a):hover:not(:focus-visible) {
+    color: inherit !important;
     background: transparent !important;
     text-decoration: none !important;
     border-color: transparent !important;
     box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
