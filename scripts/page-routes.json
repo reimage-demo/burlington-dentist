@@ -1618,5 +1618,10 @@
     "path": "/site-directory/",
     "url": "https://theburlingtondentist.com/site-directory/",
     "template": "Site directory"
+  },
+  {
+    "path": "/videos/",
+    "url": "https://theburlingtondentist.com/videos/",
+    "template": "Video library"
   }
 ]
