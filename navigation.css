@@ -214,7 +214,7 @@ img[data-review-image][hidden] { display: none; }
   flex: 0 0 var(--menu-leading-space, 0px);
 }
 #mobile-navigation[open] .menu-content { margin-block: 0; padding-top: 0; }
-.site-header .profile-links span { width: 15.2px; height: 15.2px; }
+.site-header .profile-links span { width: 19px; height: 19px; }
 #mobile-navigation[open] .profile-links span { width: 25.6px; height: 25.6px; }
 #mobile-navigation[open] .menu-close, #mobile-navigation[open] .menu-close:is(:hover, :active, :focus, :focus-visible) {
   appearance: none;
