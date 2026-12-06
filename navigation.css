@@ -230,3 +230,14 @@ img[data-review-image][hidden] { display: none; }
 @media (min-width:1025px) {
   .site-header.has-menu {column-gap:8px}
 }
+
+/* Desktop navigation hover follows RentMeCT's text-color treatment. */
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  :is(.site-header .primary-nav a):hover:not(:focus-visible) {
+    color: var(--link, #53368c) !important;
+    background: transparent !important;
+    text-decoration: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
