@@ -226,3 +226,7 @@ img[data-review-image][hidden] { display: none; }
 }
 #mobile-navigation[open] .menu-close:focus-visible { color: var(--link); }
 #mobile-navigation[open] .menu-close:focus-visible::before, #mobile-navigation[open] .menu-close:focus-visible::after { height: 3px; }
+
+@media (min-width:1025px) {
+  .site-header.has-menu {column-gap:8px}
+}
