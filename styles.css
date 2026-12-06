@@ -151,3 +151,12 @@ h2 em { font-style: normal; }
   .scroll-reveal:focus-within { transition: none; }
 }
 @media print { .scroll-reveal { opacity: 1; transform: none; } }
+
+.video-intro { background: #eff8fa; }
+.video-library > p { margin: 1.25rem 0 2.5rem; max-width: 60ch; color: var(--muted); }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2.5rem 1.5rem; }
+.video-grid h2 { font-size: clamp(1.45rem, 2vw, 2rem); line-height: 1.15; margin-top: .85rem; overflow-wrap: anywhere; }
+.video-poster, .video-player { display: block; position: relative; width: 100%; aspect-ratio: 16/9; border: 0; background: var(--ink); }
+.video-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video-poster::after { content: "▶"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 3.4rem; height: 2.5rem; border-radius: .7rem; background: #132d4de8; color: white; }
+.video-poster:hover::after, .video-poster:focus-visible::after { background: var(--link); }
