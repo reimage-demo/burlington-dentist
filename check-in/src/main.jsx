@@ -1,0 +1,79 @@
+import React, {useRef, useState} from "react";
+import {createRoot} from "react-dom/client";
+import {ConvexHttpClient} from "convex/browser";
+import {api} from "../../convex/_generated/api";
+import {deploymentUrl} from "../../shared/client";
+import {Brief} from "../../shared/VisitBrief";
+import {concerns, frequencies, breathing, locations, timings, windows, hasSleep} from "../../shared/brief";
+import "../../shared/app.css";
+
+const client = new ConvexHttpClient(deploymentUrl);
+function Choices({title, items, value, change, multiple=false}) {
+  return <fieldset><legend>{title}</legend>{items.map(item =>
+    <label className="choice" key={item}><input type={multiple ? "checkbox" : "radio"} name={title}
+      checked={multiple ? value.includes(item) : value === item} required={!multiple}
+      onChange={() => change(multiple ? (value.includes(item) ? value.filter(x => x !== item) : [...value,item]) : item)}/>{item}</label>
+  )}</fieldset>;
+}
+function CheckIn() {
+  const [step, setStep] = useState(1);
+  const [draft, setDraft] = useState({concerns:[], goal:""});
+  const [sharing, setSharing] = useState(false);
+  const [available, setAvailable] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+  const token = useRef(crypto.randomUUID());
+  const heading = useRef(null);
+  const change = key => value => setDraft(old => ({...old, [key]:value}));
+  const answers = {concerns:draft.concerns, goal:draft.goal.trim(), frequency:draft.frequency};
+  if (hasSleep(draft.concerns)) answers.breathing = draft.breathing;
+  if (draft.concerns.includes(concerns[2])) Object.assign(answers,{location:draft.location,timing:draft.timing});
+  function go(next) {
+    setError(""); setSharing(false); setStep(next);
+    requestAnimationFrame(() => heading.current?.focus());
+    if (next === 3) client.query(api.requests.available, {}).then(setAvailable).catch(() => setAvailable(false));
+  }
+  async function send(event) {
+    event.preventDefault();
+    if (busy) return;
+    const data = new FormData(event.currentTarget);
+    setBusy(true); setError("");
+    try {
+      await client.mutation(api.requests.submit, {token:token.current, answers, name:data.get("name").trim(),
+        phone:data.get("phone").trim(), callback:data.get("callback"), consent:true});
+      setSent(true); setSharing(false);
+    } catch {setError("We couldn’t confirm your request. Check your contact details and try again, or call (860) 673-7155.");}
+    finally {setBusy(false);}
+  }
+  return <>
+    <p className="screen">For adults · {step < 3 ? "Step " + step + " of 2" : "Visit brief"}</p>
+    <h1 ref={heading} tabIndex="-1">{step === 3 ? "Your visit brief" : "Sleep & jaw check-in"}</h1>
+    {step === 1 && <form onSubmit={e=>{e.preventDefault(); if(draft.concerns.length) go(2); else setError("Choose at least one concern.");}}>
+      <p>What brought you here today? Choose all that apply. Your answers stay in this tab until you ask us to call.</p>
+      <Choices title="What have you noticed?" items={concerns} value={draft.concerns} change={change("concerns")} multiple/>
+      <button>Continue</button></form>}
+    {step === 2 && <form onSubmit={e=>{e.preventDefault(); if(answers.goal) go(3); else setError("Tell us what you want help with.");}}>
+      <Choices title="How often does this bother you?" items={frequencies} value={draft.frequency} change={change("frequency")}/>
+      {hasSleep(draft.concerns) && <Choices title="Has anyone noticed breathing pauses or gasping while you sleep?" items={breathing} value={draft.breathing} change={change("breathing")}/>}
+      {draft.concerns.includes(concerns[2]) && <><Choices title="Where do you feel the jaw discomfort?" items={locations} value={draft.location} change={change("location")}/>
+        <Choices title="When do you feel it?" items={timings} value={draft.timing} change={change("timing")}/></>}
+      <label>What would you most like help with?<textarea required maxLength="400" rows="3" value={draft.goal} onChange={e=>change("goal")(e.target.value)}/></label>
+      <div className="actions"><button>See my visit brief</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
+    {step === 3 && <><Brief answers={answers}/>
+      <div className="actions"><button className="secondary" onClick={()=>window.print()}>Print or save PDF</button>
+      {!sent && !busy && <button className="secondary" onClick={()=>go(2)}>Edit my answers</button>}</div>
+      {sent ? <p role="status">Your request reached Dr. Brenner’s office. Staff will call you at the number you shared.</p>
+        : available === null ? <p role="status">Checking callback availability…</p>
+        : !available ? <p className="screen">To discuss your brief, call Dr. Brenner’s office at <a href="tel:+18606737155">(860) 673-7155</a>.</p>
+        : !sharing ? <button onClick={()=>setSharing(true)}>Request a call about my notes</button>
+        : <form className="card contact" onSubmit={send}><h2>Request a callback</h2>
+          <label>Your name<input name="name" autoComplete="name" required maxLength="100"/></label>
+          <label>Phone number<input name="phone" type="tel" autoComplete="tel" required maxLength="30"/></label>
+          <label>Best time to call<select name="callback">{windows.map(w=><option key={w}>{w}</option>)}</select></label>
+          <label className="choice"><input type="checkbox" required/>Share the brief above and my contact details with Dr. Brenner’s office so staff can call me.</label>
+          <button disabled={busy}>{busy ? "Sending…" : "Send my notes and request a call"}</button></form>}</>}
+    {error && <p role="alert">{error}</p>}
+  </>;
+}
+createRoot(document.getElementById("root")).render(<CheckIn/>);

@@ -1,0 +1,23 @@
+{
+  "name": "burlington-dentist",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 scripts/prepare_publish.py && npm run build:apps",
+    "build:apps": "vite build check-in --base=./ --outDir=../dist/check-in --emptyOutDir && vite build admin-portal --base=./ --outDir=../dist/admin --emptyOutDir",
+    "preview": "python3 -m http.server 4173 --directory dist",
+    "deploy:pages": "bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "@auth/core": "0.41.3",
+    "@convex-dev/auth": "0.0.100",
+    "convex": "1.51.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.1"
+  }
+}

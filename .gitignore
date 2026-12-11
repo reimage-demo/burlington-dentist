@@ -5,3 +5,8 @@ __pycache__/
 /appointment-prototype/
 /CONTENT-INVENTORY.md
 /PORTAL-DESIGN.md
+
+node_modules/
+.env*
+!.env.example
+.DS_Store

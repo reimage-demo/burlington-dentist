@@ -1,0 +1,16 @@
+import { authTables } from "@convex-dev/auth/server";
+import { defineSchema, defineTable } from "convex/server";
+import { v } from "convex/values";
+
+export const answers = v.object({
+  concerns: v.array(v.string()), frequency: v.string(), goal: v.string(),
+  breathing: v.optional(v.string()), location: v.optional(v.string()), timing: v.optional(v.string()),
+});
+export const status = v.union(v.literal("New"), v.literal("Contacted"), v.literal("Closed"));
+export default defineSchema({
+  ...authTables,
+  requests: defineTable({
+    token: v.string(), answers, name: v.string(), phone: v.string(),
+    callback: v.string(), consent: v.literal(true), status,
+  }).index("by_token", ["token"]),
+});
