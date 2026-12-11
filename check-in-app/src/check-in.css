@@ -49,3 +49,10 @@ h3, .question legend, .goal-heading label {
 .callback-option[data-state=checked] {font-weight:600}
 .callback-option[data-highlighted] {outline:0;background:var(--control-tint)}
 .contact button.callback-trigger:enabled:is(:hover,[data-state=open]) {color:#2b4a73;background:var(--control-tint);border-color:#627d97}
+
+.step-actions {justify-content:flex-end;gap:.75rem;margin-top:1.5rem}
+.step-actions button {min-width:0;min-height:44px;padding-inline:1rem}
+.step-actions .secondary {flex:none}
+@media (max-width: 32rem) {
+  .step-actions {flex-wrap:nowrap;align-items:stretch}
+}

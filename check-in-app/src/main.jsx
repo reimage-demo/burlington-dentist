@@ -99,7 +99,7 @@ function CheckIn() {
     {step === 1 && <form onSubmit={e=>{e.preventDefault(); if(draft.concerns.length) go(2); else setError("Choose at least one concern.");}}>
       <p>What brought you here today? Choose all that apply. On the last step, you can review your notes and leave your name and phone number for a callback. Your answers stay in this tab until you send them.</p>
       <Choices title="What have you noticed?" items={concerns} value={draft.concerns} change={change("concerns")} multiple/>
-      <button>Continue</button></form>}
+      <div className="actions step-actions"><button>Continue</button></div></form>}
     {step === 2 && <form onSubmit={e=>{e.preventDefault(); if(listening) return; if(answers.goal) go(3); else setError("Tell us what you want help with.");}}>
       <Choices title="How often does this bother you?" items={frequencies} value={draft.frequency} change={change("frequency")}/>
       {hasSleep(draft.concerns) && <Choices title="Has anyone noticed breathing pauses or gasping while you sleep?" items={breathing} value={draft.breathing} change={change("breathing")}/>}
@@ -107,7 +107,7 @@ function CheckIn() {
         <Choices title="When do you feel it?" items={timings} value={draft.timing} change={change("timing")}/></>}
       <DictatedQuestion id="goal" label="What would you most like help with?" initialValue={draft.goal} onCommit={setGoal}
         maxLength={400} required listening={listening} setListening={setListening}/>
-      <div className="actions"><button disabled={Boolean(listening)}>Continue</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
+      <div className="actions step-actions"><button type="button" className="secondary" onClick={()=>go(1)}>Back</button><button disabled={Boolean(listening)}>Continue</button></div></form>}
     {step === 3 && <form onSubmit={e=>{e.preventDefault(); if (!listening) {setIncludeHistory(true); go(4);}}}>
         <p>Answer any questions you’d like Dr. Brenner to know about, or skip to your contact details.</p>
         <button type="button" className="secondary" disabled={Boolean(listening)} onClick={()=>{setIncludeHistory(false); go(4);}}>Skip optional details</button>
@@ -119,7 +119,7 @@ function CheckIn() {
         </fieldset>)}
         <DictatedQuestion id="prior-care" label="What have you already tried, and did it help?"
           initialValue={draft.priorCare || ""} onCommit={setPriorCare} maxLength={240} listening={listening} setListening={setListening}/>
-      <div className="actions"><button disabled={Boolean(listening)}>Continue to contact details</button><button type="button" className="secondary" onClick={()=>go(2)}>Back</button></div></form>}
+      <div className="actions step-actions"><button type="button" className="secondary" onClick={()=>go(2)}>Back</button><button disabled={Boolean(listening)}>Continue to contact details</button></div></form>}
     {step === 4 && <>
       {sent ? <p role="status">Your request reached Dr. Brenner’s office. Staff will call you at {contact.phone}.</p>
         : available === false ? <p className="screen">To discuss your brief, call Dr. Brenner’s office at <a href="tel:+18606737155">(860) 673-7155</a>.</p>
@@ -130,12 +130,14 @@ function CheckIn() {
           <CallbackTime value={contact.callback} disabled={busy} onChange={callback=>setContact({...contact, callback})}/>
         </form>}
       <Brief answers={answers}/>
+      <div className="actions"><button className="secondary" onClick={()=>window.print()}>Print or save PDF</button></div>
       {!sent && available !== false && <div className="screen">
         <label className="choice"><input form="callback" type="checkbox" required/>Share these notes and my contact details with Dr. Brenner’s office so staff can call me.</label>
-        <button form="callback" disabled={busy || available !== true}>{busy ? "Sending…" : "Send my notes and request a call"}</button>
+
       </div>}
-      <div className="actions">{!sent && !busy && <button className="secondary" onClick={()=>go(3)}>Back</button>}
-      <button className="secondary" onClick={()=>window.print()}>Print or save PDF</button></div></>}
+      <div className="actions step-actions">{!sent && !busy && <button className="secondary" onClick={()=>go(3)}>Back</button>}
+      {!sent && available !== false && <button form="callback" disabled={busy || available !== true}>{busy ? "Sending…" : "Send my notes and request a call"}</button>}</div>
+      </>}
     {error && <p role="alert">{error}</p>}
     </div>
   </div>;
