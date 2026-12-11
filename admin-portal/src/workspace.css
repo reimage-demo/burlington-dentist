@@ -11,8 +11,8 @@ body:has(.staff-shell)>header {display:none}
 .staff-sidebar svg {width:19px;height:19px;flex:none;stroke-width:1.7}
 .staff-sidebar .rail-toggle {margin:24px 0 18px;border-block:1px solid #38516d;border-radius:0;color:#c6d7e6;font-size:.8rem}
 .staff-sidebar nav {display:grid;gap:5px}
-.staff-sidebar nav [aria-current=page] {background-color:#d6faef;color:#173d42}
-.staff-sidebar :focus-visible {outline-color:#85f4cc;outline-offset:-2px}
+.staff-sidebar nav [aria-current=page] {background-color:#344e69;color:#fff;box-shadow:inset 2px 0 #adbed0}
+.staff-sidebar :focus-visible {outline-color:#d4dfeb;outline-offset:-2px}
 .rail-bottom {margin-top:auto;border-top:1px solid #38516d;padding-top:12px}
 .compact .staff-sidebar span {display:none}
 .compact .workspace-brand {justify-content:center}
@@ -37,7 +37,7 @@ button.queue-row {width:100%;padding:16px 20px;text-align:left;border:0;border-r
 .patient small {color:#536a80;margin-top:3px}
 .status-chip {display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:3px 9px;border-radius:20px;font-size:.78rem;font-weight:600}
 .status-chip::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.status-new {color:#10634e;background:#ddf7ea}.status-contacted {color:#25578c;background:#e5f1ff}.status-closed {color:#4b5865;background:#edf0f3}
+.status-new {color:#354e67;background:#e9eff5}.status-contacted {color:#25578c;background:#e5f1ff}.status-closed {color:#4b5865;background:#edf0f3}
 .queue-empty,.load-more {margin:1.25rem}
 .request-dialog {color:#203d5c;width:min(690px,calc(100% - 24px));max-height:88dvh;padding:0;border:1px solid #cdd8e2;border-radius:16px;box-shadow:0 18px 64px #11294732;overscroll-behavior:contain}
 .request-dialog::backdrop {background:#10294285}
@@ -95,7 +95,7 @@ button.queue-row {width:100%;padding:16px 20px;text-align:left;border:0;border-r
 .bar-icon svg {width:18px;height:18px;stroke-width:1.7}
 .bar-icon:focus-visible,.bar-icon[aria-expanded=true] {background:#eaf1f5}
 .notification-control {position:relative}
-.notification-dot {width:8px;height:8px;border:1px solid white;border-radius:50%;background:#167c66;position:absolute;right:9px;top:10px}
+.notification-dot {width:8px;height:8px;border:1px solid white;border-radius:50%;background:#486683;position:absolute;right:9px;top:10px}
 .notification-panel {position:absolute;z-index:3;right:0;top:100%;width:300px;padding:16px;background:white;color:#203d5c;border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 18px #18345416}
 .notification-panel h2 {font-size:1.05rem;margin:0 0 .75rem}
 .notification-panel p {font-size:.9rem;margin:0 0 1rem}
