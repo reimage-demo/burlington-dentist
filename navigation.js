@@ -68,12 +68,10 @@ function initializeHeader(header) {
   const content = dialog.querySelector('.menu-content');
   const staff = document.createElement('a');
   staff.href = new URL('admin/', assetRoot).href;
-  staff.className = 'ghost staff-login';
   staff.textContent = 'Staff login';
-  const desktopStaff = staff.cloneNode(true);
-  desktopStaff.classList.add('desktop-staff');
-  header.append(desktopStaff);
-  content.append(profiles.cloneNode(true), staff);
+  staff.className = 'staff-login';
+  menu.append(staff);
+  content.append(profiles.cloneNode(true));
   dialog.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   header.classList.add('has-menu');
 
@@ -239,4 +237,37 @@ if (treatmentDirectory) {
   };
   arrange();
   wide.addEventListener('change', arrange);
+}
+
+
+// Keep the original anchor list available to readers without JavaScript.
+const contents = document.querySelector('.treatment-body > .contents');
+if (contents) {
+  const picker = document.createElement('form');
+  picker.className = 'section-picker';
+  const label = document.createElement('label');
+  label.htmlFor = 'treatment-section';
+  label.textContent = 'Jump to section';
+  const select = document.createElement('select');
+  select.id = label.htmlFor;
+  for (const link of contents.querySelectorAll('a[href^="#"]')) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) select.add(new Option(link.textContent.trim(), link.hash));
+  }
+  const go = document.createElement('button');
+  go.type = 'submit';
+  go.textContent = 'Go';
+  picker.addEventListener('submit', event => {
+    event.preventDefault();
+    const heading = document.getElementById(select.value.slice(1));
+    if (!heading) return;
+    location.hash = select.value;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+  });
+  if (select.length) {
+    picker.append(label, select, go);
+    contents.replaceWith(picker);
+  }
 }

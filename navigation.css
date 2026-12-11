@@ -7,7 +7,7 @@
 .site-header, .navigation-dialog {
   --nav-surface: white;
   --header-inset: max(var(--margin), env(safe-area-inset-left), env(safe-area-inset-right));
-  background: var(--nav-surface);
+  background-color: var(--nav-surface);
   color: var(--ink);
 }
 .site-header { position: relative; z-index: 5; }
@@ -15,11 +15,11 @@
 .profile-links { display: flex; align-items: center; justify-content: center; gap: 2px; }
 .profile-links a { display: grid; place-items: center; width: 32px; height: 44px; color: inherit; }
 .profile-links span {
-  width: 19px; height: 19px; background: currentColor;
+  width: 19px; height: 19px; background-color: currentColor;
   mask: center / contain no-repeat;
 }
 @media (forced-colors: active) {
-  .profile-links span { background: LinkText; forced-color-adjust: none; }
+  .profile-links span { background-color: LinkText; forced-color-adjust: none; }
 }
 @media (min-width: 64.001rem) {
   .site-header.has-menu { justify-content: flex-start; gap: clamp(.5rem, 1vw, 1rem); }
@@ -32,7 +32,7 @@
   overflow: hidden;
 }
 .navigation-dialog[open] { display: flex; flex-direction: column; }
-.navigation-dialog::backdrop { background: white; }
+.navigation-dialog::backdrop { background-color: white; }
 .menu-heading {
   display: flex; align-items: center; flex: none;
   height: var(--mobile-header-height); padding-inline: var(--header-inset);
@@ -40,12 +40,12 @@
 }
 .menu-close, .site-header .nav-toggle {
   width: 44px; height: 44px; flex: none; padding: 0; border: 0;
-  background: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background-color: transparent; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
 .menu-close { position: absolute; transform: translate(-50%, -50%); }
 .menu-close::before, .menu-close::after {
   content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 2px;
-  background: currentColor; transform: translate(-50%, -50%) rotate(45deg);
+  background-color: currentColor; transform: translate(-50%, -50%) rotate(45deg);
 }
 .menu-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
 .menu-scroll {
@@ -69,13 +69,6 @@
 .menu-content .profile-links { margin-top: clamp(1rem, 3vh, 1.75rem); gap: 8px; flex-wrap: wrap; }
 .menu-content .profile-links a { width: 48px; height: 48px; }
 .menu-content .profile-links span { width: 32px; height: 32px; }
-@media (hover: hover) {
-  .menu-content .primary-nav > a:not(.mobile-action):hover {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px; text-decoration-skip-ink: auto;
-  }
-}
-.menu-content .mobile-action:is(:hover, :active) { background: var(--muted); color: white; }
 @media (max-width: 64rem) {
   html { scroll-padding-top: calc(var(--mobile-header-height, 76px) + .75rem); }
   .site-header { flex-wrap: wrap; }
@@ -101,7 +94,7 @@
 
 .site-footer {
   padding-block: var(--section-space) 1.5rem;
-  background: #f1f6fb; color: var(--ink); border-top: 3px solid var(--sky);
+  background-color: #f1f6fb; color: var(--ink); border-top: 3px solid var(--sky);
 }
 .footer-grid {
   display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -126,7 +119,6 @@
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--muted); font-weight: 600; text-decoration: none;
 }
-.site-footer .site-credit a:hover { color: var(--ink); }
 .site-directory { padding-block: var(--section-space); }
 .site-directory section { margin-top: 2rem; }
 .site-directory ul { padding-inline-start: 1.25rem; }
@@ -147,7 +139,7 @@ img[data-review-image][hidden] { display: none; }
   .footer-grid button {
     display: flex; align-items: center; justify-content: space-between; gap: .75rem;
     width: 100%; min-height: 52px; padding: .65rem .25rem .65rem 0; cursor: pointer;
-    border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+    border: 0; background-color: transparent; color: inherit; font: inherit; text-align: left;
   }
   .footer-grid button::after {
     content: ''; width: .55rem; height: .55rem; flex: none;
@@ -184,19 +176,12 @@ img[data-review-image][hidden] { display: none; }
   margin: 0;
   padding: 0;
   border: 0;
-  background: transparent;
+  background-color: transparent;
   color: inherit;
   font: inherit;
   font-weight: 700;
   text-decoration: none;
   vertical-align: baseline;
-}
-@media (hover: hover) {
-  #mobile-navigation[open] .menu-credit a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: .2em;
-  }
 }
 #mobile-navigation[open] .menu-credit a:focus-visible {
   outline: 2px solid var(--link);
@@ -218,7 +203,7 @@ img[data-review-image][hidden] { display: none; }
 #mobile-navigation[open] .profile-links span { width: 25.6px; height: 25.6px; }
 #mobile-navigation[open] .menu-close, #mobile-navigation[open] .menu-close:is(:hover, :active, :focus, :focus-visible) {
   appearance: none;
-  background: transparent;
+  background-color: transparent;
   border: 0;
   outline: none;
   box-shadow: none;
@@ -235,7 +220,7 @@ img[data-review-image][hidden] { display: none; }
 @media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
   :is(.site-header .profile-links a):hover:not(:focus-visible) {
     color: inherit !important;
-    background: transparent !important;
+    background-color: transparent !important;
     text-decoration: none !important;
     border-color: transparent !important;
     box-shadow: none !important;
@@ -244,9 +229,7 @@ img[data-review-image][hidden] { display: none; }
   }
 }
 
-.menu-content .staff-login { display: table; margin: 1rem auto; }
-.site-header .desktop-staff { display:inline-flex; align-items:center; justify-content:center; min-height:44px; white-space:nowrap; border:1px solid var(--ink); border-radius:2rem; padding:.4rem .8rem; font-size:.9rem; font-weight:600; }
-@media (max-width:64rem) { .site-header .desktop-staff {display:none;} }
+
 @media (min-width:64.001rem) and (max-width:78rem) {
   .site-header.has-menu { padding-inline:1rem; gap:.5rem; }
   .site-header .primary-nav { gap:.85rem; }
