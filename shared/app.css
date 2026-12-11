@@ -1,5 +1,5 @@
 @import url("../typography.css");
-@import url("../interactions.css");
+@import url("../control-colors.css");
 * {box-sizing:border-box}
 body {margin:0;color:#2b4a73;background-color:#f5f8f9}
 header {background-color:white;border-bottom:1px solid #cdd8dd;padding:1rem max(5vw,1rem)}
@@ -24,3 +24,10 @@ dt {font-size:.85rem} dd {margin:0 0 .75rem;white-space:pre-wrap;overflow-wrap:a
 a {color:inherit} :focus-visible {outline:3px solid #2b4a73;outline-offset:3px}
 [role=alert] {color:#853526}
 @media print {header,.actions,.contact,.screen {display:none} main {margin:0;max-width:none}.brief {border:0}body {background-color:white}}
+
+@media (hover: hover) {
+  #root:not(:has(.staff-shell)) button:not(.secondary,[aria-pressed]):enabled:hover,
+  .answer-options button[aria-pressed=true]:hover,
+  .mic-button[data-active]:enabled:hover { background-color:var(--control-dark); }
+  .answer-options button[aria-pressed=false]:hover { background-color:var(--control-tint); }
+}

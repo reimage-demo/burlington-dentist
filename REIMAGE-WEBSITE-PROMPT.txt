@@ -1,0 +1,19 @@
+Build or update [business / page] using the Reimage house style. Use the existing site, supplied logo and verified business details. Preserve working URLs, forms and integrations. For a plain HTML project, keep index.html, primary pages, CSS and JavaScript at the project root. Group secondary content under pages/. Generate dist/ only for publishing.
+
+Homepage layout
+Start with the business name, one concrete sentence about what it offers, one primary action and an optional quieter secondary action. Use a strong photograph alongside the copy. Directly below the hero, use the Fish N Tingz visit section: address, clickable phone, email and directions on the left, with a day-by-day ruled hours list on the right. Stack these on mobile. Then show services, followed by practical answers to what stops someone from booking: price, coverage, process or first-visit concerns. Use verified answers and a clear next action. Finish with a small centered “Powered by REIMAGE BUSINESS SOLUTIONS” link below the footer’s legal links.
+
+Visual language
+Use the supplied brand palette, bold sans-serif type, left alignment and generous rounded photo corners. Follow the DoorDash reference for buttons: compact pill shapes, solid high-contrast fills, short verb labels and comfortable touch targets. Give each section one clear primary action. Use a deeper brand shade on hover for solid buttons, a subtle tint for light buttons, and a readable accent color for text links. Keep labels free of hover underlines and retain visible keyboard focus outlines.
+
+Mobile header and menu
+Follow Fish N Tingz. Keep an opaque, full-width sticky header at the top throughout the scroll, with the logo on the left and a 44px-or-larger hamburger on the right. Open a full-width panel immediately below it, with stacked links and the primary CTA. Let the panel scroll on short screens. Use a real button with aria-controls and aria-expanded. Close on link selection, outside tap, Escape, focus leaving the header or switching to desktop. Escape returns focus to the toggle. Offset anchor jumps so the sticky header leaves the heading visible.
+
+Scroll animation
+Follow Munroe’s Tire Service. Use IntersectionObserver for a one-time fade from 0 to 1 with an 8px upward movement over roughly half a second. Show the initial viewport immediately. Reveal keyboard-focused content immediately. Keep content readable when JavaScript is unavailable and respect prefers-reduced-motion.
+
+Video or media pages
+Lead with the title, host and schedule, then a featured episode and a left-aligned episode list. Use clean 16:9 thumbnails without baked-in black bars. Pair each video with its own title, a specific one- or two-sentence description and a clearly spaced watch link. Stack the image above its description on phones. Omit a page index unless the content genuinely requires one.
+
+Before delivery
+Check at 320px, 390px, tablet and desktop widths. Scroll halfway down a real page before testing the mobile menu. Test an anchor jump, keyboard navigation, reduced motion, working CTAs and horizontal overflow. If deployment is requested, verify the public URL and the changed behavior on the live page.

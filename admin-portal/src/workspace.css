@@ -38,7 +38,6 @@ body:has(.staff-shell) {background:#f6f8fb}
 .queue-list li+li {border-top:1px solid var(--border)}
 button.queue-row {width:100%;padding:16px 20px;text-align:left;border:0;border-radius:0;background:white;color:inherit;font-size:.9rem}
 .queue-row:focus-visible {outline-offset:-3px}
-.queue-row:hover .patient strong,.queue-row:focus-visible .patient strong {text-decoration:underline;text-underline-offset:.2em}
 .patient {min-width:0}
 .patient strong,.patient small {display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .patient small {color:#536a80;margin-top:3px}
@@ -86,14 +85,6 @@ button.queue-row {width:100%;padding:16px 20px;text-align:left;border:0;border-r
   .queue-row :is(.call-window,time) {font-size:.78rem;color:#536a80}.queue-row>svg {display:none}
   .visit-notes div {grid-template-columns:1fr;gap:.15rem}
 }
-.staff-sidebar :is(button,a) {background-image:none}
-.staff-sidebar :is(button,.rail-bottom a)>span,.patient strong {width:fit-content;max-width:100%;background:linear-gradient(currentColor,currentColor) left bottom/0% 1.5px no-repeat;transition:background-size 180ms ease-out}
-.queue-row:hover .patient strong,.queue-row:focus-visible .patient strong {text-decoration:none}
-@media(hover:hover) {
-  .staff-sidebar :is(button,.rail-bottom a):hover>span,.queue-row:hover .patient strong {background-size:100% 1.5px}
-}
-@media(prefers-reduced-motion:reduce) { .staff-sidebar :is(button,a)>span,.patient strong {transition:none} }
-
 .workspace-bar {position:relative;justify-content:space-between;gap:12px}
 .workspace-bar .search-box {flex:1 1 auto;width:auto;max-width:25rem;min-width:0;border-color:#cbd6df;background:#f6f8fa}
 .workspace-bar .search-box input {padding:7px 0;font-size:.88rem}

@@ -1,0 +1,16 @@
+:root {
+  --control-dark: #1d3758;
+  --control-tint: #e8eff6;
+  --link-hover: #17618a;
+}
+a[href], button { text-decoration: none; }
+
+@media (hover: hover) {
+  :is(button.button, .section-picker button, .login-card button):enabled:hover,
+  a:is(.button, .site-header .phone, .action):hover {
+    background-color: var(--control-dark);
+  }
+  :is(.ghost, .collection-more, button.secondary, .bar-icon, .icon-button, button.queue-row):hover:not(:disabled) {
+    background-color: var(--control-tint);
+  }
+}
