@@ -13,3 +13,5 @@ h3, .question legend, .goal-heading label {
 .mic-button[data-active] { color: white; background: #2b4a73; }
 .mic-button[data-active] span { display: block; width: 14px; height: 14px; border-radius: 2px; background: currentColor; }
 #voice-status { font-size: .9rem; margin: .6rem 0 0; }
+.history summary { font-weight:600; cursor:pointer; }
+.history[open] summary { margin-bottom:1rem; }

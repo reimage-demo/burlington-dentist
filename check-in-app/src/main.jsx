@@ -4,7 +4,7 @@ import {ConvexHttpClient} from "convex/browser";
 import {api} from "../../convex/_generated/api";
 import {deploymentUrl} from "../../shared/client";
 import {Brief} from "../../shared/VisitBrief";
-import {concerns, frequencies, breathing, locations, timings, windows, hasSleep} from "../../shared/brief";
+import {concerns, frequencies, breathing, locations, timings, windows, hasSleep, relevantHistory} from "../../shared/brief";
 import "../../shared/app.css";
 
 import {attachDictation} from "./dictation";
@@ -56,6 +56,9 @@ function CheckIn() {
   const answers = {concerns:draft.concerns, goal:draft.goal.trim(), frequency:draft.frequency};
   if (hasSleep(draft.concerns)) answers.breathing = draft.breathing;
   if (draft.concerns.includes(concerns[2])) Object.assign(answers,{location:draft.location,timing:draft.timing});
+  const history = relevantHistory(draft.concerns);
+  for (const q of history) if (draft[q.key]) answers[q.key] = draft[q.key];
+  if (draft.priorCare?.trim()) answers.priorCare = draft.priorCare.trim();
   function go(next) {
     setError(""); setSharing(false); setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
@@ -88,6 +91,11 @@ function CheckIn() {
       {hasSleep(draft.concerns) && <Choices title="Has anyone noticed breathing pauses or gasping while you sleep?" items={breathing} value={draft.breathing} change={change("breathing")}/>}
       {draft.concerns.includes(concerns[2]) && <><Choices title="Where do you feel the jaw discomfort?" items={locations} value={draft.location} change={change("location")}/>
         <Choices title="When do you feel it?" items={timings} value={draft.timing} change={change("timing")}/></>}
+      <details className="card history"><summary>Additional details for Dr. Brenner (optional)</summary>
+        {history.map(q => <label key={q.key}>{q.label}<select value={draft[q.key] || ""} onChange={e=>change(q.key)(e.target.value)}>
+          <option value="">Skip this question</option>{q.options.map(option=><option key={option}>{option}</option>)}</select></label>)}
+        <label>What have you already tried, and did it help?<textarea rows="2" maxLength="240" value={draft.priorCare || ""} onChange={e=>change("priorCare")(e.target.value)}/></label>
+      </details>
       <GoalQuestion initialValue={draft.goal} onCommit={setGoal} setListening={setListening}/>
       <div className="actions"><button disabled={listening}>See my visit brief</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
     {step === 3 && <><Brief answers={answers}/>

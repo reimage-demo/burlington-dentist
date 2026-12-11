@@ -3,7 +3,7 @@ import { paginationOptsValidator } from "convex/server";
 import { ConvexError, v } from "convex/values";
 import { mutation, query, type QueryCtx } from "./_generated/server";
 import { answers, status } from "./schema";
-import { concerns, frequencies, locations, timings, breathing, windows, hasSleep } from "../shared/brief";
+import { concerns, frequencies, locations, timings, breathing, windows, hasSleep, historyQuestions, relevantHistory } from "../shared/brief";
 
 async function requireStaff(ctx: QueryCtx) {
   const id = await getAuthUserId(ctx);
@@ -20,6 +20,13 @@ export const submit = mutation({
     const a = input.answers;
     const jaw = a.concerns.includes(concerns[2]);
     const sleep = hasSleep(a.concerns);
+    const eligible = relevantHistory(a.concerns);
+    for (const question of historyQuestions) {
+      const value = a[question.key as "duration" | "daytime" | "study" | "jawImpact"];
+      if (value !== undefined && (!eligible.includes(question) || !question.options.includes(value)))
+        throw new ConvexError("Please check the additional visit details.");
+    }
+    if ((a.priorCare?.length ?? 0) > 240) throw new ConvexError("Please shorten the prior care note.");
     if (!/^[a-f0-9-]{36}$/i.test(input.token) || !input.name.trim() || input.name.length > 100 ||
         !/^[+() .0-9-]{7,30}$/.test(input.phone) || !/^\d{7,15}$/.test(input.phone.replace(/\D/g, "")) ||
         !windows.includes(input.callback) || !a.goal.trim() || a.goal.length > 400 || !frequencies.includes(a.frequency) ||
