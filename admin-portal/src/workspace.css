@@ -1,5 +1,12 @@
 body:has(.staff-shell) {background:#f6f8fb}
-body:has(.staff-shell)>header {display:none}
+#root:not(:has(.staff-shell)) {display:grid;place-items:center;min-height:100dvh;max-width:none;margin:0;padding:24px 16px}
+.login-card {width:min(100%,28rem);display:grid;gap:20px;padding:clamp(24px,5vw,36px);background:white;border:1px solid #cbd8dd;border-radius:18px}
+.login-brand {justify-self:center;display:grid;justify-items:center;gap:10px;text-align:center;font-size:1.35rem;text-decoration:none}
+.login-brand img {object-fit:contain}
+.login-card h1 {margin:0;text-align:center;font-size:clamp(1.5rem,4vw,1.875rem)}
+.login-card label {display:grid;gap:7px}
+.login-card input:is([type=email],[type=password]),.login-card [role=alert] {margin:0}
+.login-card button {width:100%}
 #root:has(.staff-shell) {max-width:none;margin:0;padding:0}
 .staff-shell {--nav:#183454;--border:#d6dfe6;display:grid;grid-template-columns:244px minmax(0,1fr);min-height:100dvh;color:#203d5c}
 .staff-shell.compact {grid-template-columns:72px minmax(0,1fr)}

@@ -7,6 +7,7 @@ import {deploymentUrl} from "../../shared/client";
 
 import "../../shared/app.css";
 import "./workspace.css";
+import logo from "../../assets/brenner-mark.svg";
 
 function Login() {
   const {signIn} = useAuthActions();
@@ -21,10 +22,15 @@ function Login() {
     catch {setError("Sign-in failed. Check your email and password and try again.");}
     finally {setBusy(false);}
   }
-  return <form onSubmit={login} className="card"><h1>Staff login</h1>
+  return <form onSubmit={login} className="login-card" aria-labelledby="login-heading">
+    <a className="brand login-brand" href="../" aria-label="The Burlington Dentist home">
+      <img src={logo} width="54" height="64" alt=""/>
+      <span>The Burlington Dentist<small>Bethaney B. Brenner, DMD</small></span>
+    </a>
+    <h1 id="login-heading">Staff login</h1>
     <label>Email<input name="email" type="email" autoComplete="username" required/></label>
     <label>Password<input name="password" type="password" autoComplete="current-password" required/></label>
-    <button disabled={busy}>Sign in</button>{error && <p role="alert">{error}</p>}</form>;
+    <button disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>{error && <p role="alert">{error}</p>}</form>;
 }
 
 class InboxBoundary extends React.Component {

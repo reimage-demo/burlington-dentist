@@ -6,6 +6,10 @@ Build a working staff portal for **[client]**. Staff use it to **[primary task]*
 
 Inspect the public site, its stylesheets and logo assets, and a comparable signed-in portal if one is available. Use the client’s actual logo, typefaces, weights, colors, icon style, focus states, and hover behavior. Map the palette to sidebar, workspace, surface, border, text, selection, and status roles. Check contrast on the actual surfaces. Use the reference for layout and density; take the visual identity from this client.
 
+## Design the signed-out screen
+
+Center a compact login card horizontally and vertically. Place the client’s actual logo and a modest centered sign-in heading above a single column of clearly labeled fields. Align the labels with their inputs and make the submit button the full field width. Check the logo, keyboard focus, error state, and fit on a phone before reviewing the signed-in workspace.
+
 ## Give each part of the screen one job
 
 - **Sidebar for navigation.** Put the client mark and workspace identity at the top. List real queues or sections with consistent outline icons, text labels, and a clearly selected destination. Support expanded and icon-only modes, remember the desktop preference, and provide accessible names and tooltips in both modes. On phones, use a compact toggle that closes after selection.
