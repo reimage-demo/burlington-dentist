@@ -229,15 +229,6 @@ function initializeReviewPreferences() {
 initializeFooter();
 initializeReviewPreferences();
 
-const treatmentDirectory = document.querySelector('.treatment-groups');
-if (treatmentDirectory) {
-  const wide = matchMedia('(min-width:56rem)');
-  const arrange = () => {
-    for (const group of treatmentDirectory.querySelectorAll('details')) group.open = wide.matches;
-  };
-  arrange();
-  wide.addEventListener('change', arrange);
-}
 
 
 // Keep the original anchor list available to readers without JavaScript.
