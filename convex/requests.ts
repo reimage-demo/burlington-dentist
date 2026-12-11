@@ -47,6 +47,40 @@ export const inbox = query({
     return { ...result, page: result.page.map(({token, ...row}) => row) };
   },
 });
+// Return only the fields used by inbox rows. The full brief opens separately.
+export const queue = query({
+  args: { paginationOpts: paginationOptsValidator, status: v.optional(status), name: v.string() },
+  handler: async (ctx, args) => {
+    await requireStaff(ctx);
+    const name = args.name.trim();
+    if (name.length > 100) throw new ConvexError("Search names up to 100 characters.");
+    const records = ctx.db.query("requests");
+    const queue = name
+      ? records.withSearchIndex("find_name", q => {
+          const search = q.search("name", name);
+          return args.status ? search.eq("status", args.status) : search;
+        })
+      : args.status
+        ? records.withIndex("by_status", q => q.eq("status", args.status!)).order("desc")
+        : records.order("desc");
+    const result = await queue.paginate(args.paginationOpts);
+    return { ...result, page: result.page.map(row => ({
+      _id:row._id, received:row._creationTime, name:row.name, callback:row.callback,
+      concerns:row.answers.concerns, status:row.status,
+    })) };
+  },
+});
+
+export const detail = query({
+  args: { id:v.id("requests") },
+  handler: async (ctx, {id}) => {
+    await requireStaff(ctx);
+    const row = await ctx.db.get(id);
+    if (!row) return null;
+    const {token, ...detail} = row;
+    return detail;
+  },
+});
 export const updateStatus = mutation({
   args: { id: v.id("requests"), status },
   handler: async (ctx, args) => {

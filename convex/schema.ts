@@ -14,5 +14,7 @@ export default defineSchema({
   requests: defineTable({
     token: v.string(), answers, name: v.string(), phone: v.string(),
     callback: v.string(), consent: v.literal(true), status,
-  }).index("by_token", ["token"]),
+  }).index("by_token", ["token"])
+    .index("by_status", ["status"])
+    .searchIndex("find_name", {searchField:"name", filterFields:["status"]}),
 });
