@@ -75,7 +75,7 @@ function CheckIn() {
     event.preventDefault();
     if (busy || available !== true || sent) return;
     const digits = contact.phone.replace(/\D/g, "");
-    if (!contact.name.trim()) {setError("Enter your name so the office knows whom to ask for."); return;}
+    if (!contact.name.trim()) {setError("Enter your first name so the office knows whom to ask for."); return;}
     if (!/^[+() .0-9-]+$/.test(contact.phone.trim()) || digits.length < 7 || digits.length > 15) {
       setError("Enter a phone number with 7 to 15 digits so the office can call you."); return;
     }
@@ -97,7 +97,7 @@ function CheckIn() {
     {hasNavigated && <div className="step-skeleton" aria-hidden="true"><i/><i/><i/></div>}
     <div className={hasNavigated ? "step-content entering" : "step-content"}>
     {step === 1 && <form onSubmit={e=>{e.preventDefault(); if(draft.concerns.length) go(2); else setError("Choose at least one concern.");}}>
-      <p>What brought you here today? Choose all that apply. On the last step, you can review your notes and leave your name and phone number for a callback. Your answers stay in this tab until you send them.</p>
+      <p>What brought you here today? Choose all that apply. On the last step, you can review your notes and leave your first name and phone number for a callback. Your answers stay in this tab until you send them.</p>
       <Choices title="What have you noticed?" items={concerns} value={draft.concerns} change={change("concerns")} multiple/>
       <div className="actions step-actions"><button>Continue</button></div></form>}
     {step === 2 && <form onSubmit={e=>{e.preventDefault(); if(listening) return; if(answers.goal) go(3); else setError("Tell us what you want help with.");}}>
@@ -125,7 +125,7 @@ function CheckIn() {
         : available === false ? <p className="screen">To discuss your brief, call Dr. Brenner’s office at <a href="tel:+18606737155">(860) 673-7155</a>.</p>
         : <form id="callback" className="card contact" onSubmit={send}>
           <h2>Where can we reach you?</h2>
-          <label>Your name<input name="name" readOnly={busy} autoComplete="name" required maxLength="100" value={contact.name} onChange={e=>setContact({...contact,name:e.target.value})}/></label>
+          <label>First name<input name="name" readOnly={busy} autoComplete="given-name" required maxLength="100" value={contact.name} onChange={e=>setContact({...contact,name:e.target.value})}/></label>
           <label>Phone number<input name="phone" readOnly={busy} type="tel" autoComplete="tel" required maxLength="30" value={contact.phone} onChange={e=>setContact({...contact,phone:e.target.value})}/></label>
           <CallbackTime value={contact.callback} disabled={busy} onChange={callback=>setContact({...contact, callback})}/>
         </form>}
