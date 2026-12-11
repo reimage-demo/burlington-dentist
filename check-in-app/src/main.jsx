@@ -23,7 +23,7 @@ function CheckIn() {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
-  const token = useRef(crypto.randomUUID());
+  const token = useRef(null);
   const heading = useRef(null);
   const change = key => value => setDraft(old => ({...old, [key]:value}));
   const answers = {concerns:draft.concerns, goal:draft.goal.trim(), frequency:draft.frequency};
@@ -40,6 +40,9 @@ function CheckIn() {
     const data = new FormData(event.currentTarget);
     setBusy(true); setError("");
     try {
+      // getRandomValues also works on local HTTP phone previews.
+      token.current ??= Array.from(crypto.getRandomValues(new Uint8Array(18)),
+        byte => byte.toString(16).padStart(2, "0")).join("");
       await client.mutation(api.requests.submit, {token:token.current, answers, name:data.get("name").trim(),
         phone:data.get("phone").trim(), callback:data.get("callback"), consent:true});
       setSent(true); setSharing(false);

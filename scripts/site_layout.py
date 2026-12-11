@@ -27,7 +27,13 @@ def translate(html, route, publishing=False, base_path=""):
             return match.group()
         if publishing:
             filename = posixpath.normpath(posixpath.join(parent, link.path))
-            path = base_path + URLS.get(filename, '/' + filename.lstrip('/') + ('/' if link.path.endswith('/') else ''))
+            target = URLS.get(filename, '/' + filename.lstrip('/') + ('/' if link.path.endswith('/') else ''))
+            if base_path:
+                path = base_path + target
+            else:
+                path = posixpath.relpath(target, route)
+                if target.endswith('/'):
+                    path += '/'
         else:
             if not link.path.startswith('/'):
                 return match.group()
