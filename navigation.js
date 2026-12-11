@@ -66,7 +66,11 @@ function initializeHeader(header) {
   const logo = brand.cloneNode(true);
   heading.prepend(logo);
   const content = dialog.querySelector('.menu-content');
-  content.append(profiles.cloneNode(true));
+  const staff = document.createElement('a');
+  staff.href = new URL('admin/', assetRoot).href;
+  staff.className = 'ghost staff-login';
+  staff.textContent = 'Staff login';
+  content.append(profiles.cloneNode(true), staff);
   dialog.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   header.classList.add('has-menu');
 
@@ -112,7 +116,7 @@ function initializeHeader(header) {
     dismiss();
   });
   dialog.addEventListener('click', event => {
-    if (event.target.closest('a')) dismiss();
+    if (event.target.closest('a') && !event.target.closest('.menu-credit')) dismiss();
   });
   dialog.addEventListener('keydown', event => {
     if (event.key !== 'Tab') return;

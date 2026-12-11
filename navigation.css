@@ -243,3 +243,5 @@ img[data-review-image][hidden] { display: none; }
     opacity: 1 !important;
   }
 }
+
+.menu-content .staff-login { display: table; margin: 1rem auto; }
