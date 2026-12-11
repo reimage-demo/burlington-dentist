@@ -67,7 +67,7 @@ export function attachDictation({button, field, status, onCommit, setListening})
 
   async function start() {
     if (field.value.length >= field.maxLength) {
-      announce("Your answer has reached the 400-character limit.");
+      announce("Your answer has reached the " + field.maxLength + "-character limit.");
       return;
     }
     const s = {};

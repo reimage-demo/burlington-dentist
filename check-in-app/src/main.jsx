@@ -18,33 +18,34 @@ function Choices({title, items, value, change, multiple=false}) {
       onChange={() => change(multiple ? (value.includes(item) ? value.filter(x => x !== item) : [...value,item]) : item)}/>{item}</label>
   )}</fieldset></div>;
 }
-function GoalQuestion({initialValue, onCommit, setListening}) {
+function DictatedQuestion({id, label, initialValue, onCommit, maxLength, required=false, listening, setListening}) {
   const field = useRef(null);
   const mic = useRef(null);
   const status = useRef(null);
   useEffect(() => attachDictation({
-    field:field.current, button:mic.current, status:status.current, onCommit, setListening
-  }), [onCommit, setListening]);
+    field:field.current, button:mic.current, status:status.current, onCommit, setListening:active => setListening(active ? id : null)
+  }), [id, onCommit, setListening]);
   return <div className="card question">
     <div className="goal-heading">
-      <label htmlFor="goal">What would you most like help with?</label>
+      <label htmlFor={id}>{label}</label>
       <button ref={mic} type="button" className="secondary mic-button" hidden
-        aria-label="Voice to text" aria-controls="goal" title="Voice to text">
+        aria-label="Voice to text" aria-controls={id} disabled={Boolean(listening && listening !== id)} title="Voice to text">
         <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
           <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4m-4 0h8"/>
         </svg><span aria-hidden="true"/>
       </button>
     </div>
-    <textarea id="goal" ref={field} required maxLength="400" rows="3" defaultValue={initialValue}
-      onChange={event => onCommit(event.target.value)} aria-describedby="voice-status"/>
-    <p ref={status} id="voice-status" role="status" hidden/>
+    <textarea id={id} ref={field} required={required} maxLength={maxLength} rows="3" defaultValue={initialValue}
+      onChange={event => onCommit(event.target.value)} aria-describedby={id+"-voice-status"}/>
+    <p ref={status} id={id+"-voice-status"} className="voice-status" role="status" hidden/>
   </div>;
 }
 function CheckIn() {
   const [step, setStep] = useState(1);
   const [draft, setDraft] = useState({concerns:[], goal:""});
-  const [listening, setListening] = useState(false);
+  const [listening, setListening] = useState(null);
   const setGoal = useCallback(goal => setDraft(old => ({...old, goal})), []);
+  const setPriorCare = useCallback(priorCare => setDraft(old => ({...old, priorCare})), []);
   const [sharing, setSharing] = useState(false);
   const [available, setAvailable] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -91,12 +92,20 @@ function CheckIn() {
       {hasSleep(draft.concerns) && <Choices title="Has anyone noticed breathing pauses or gasping while you sleep?" items={breathing} value={draft.breathing} change={change("breathing")}/>}
       {draft.concerns.includes(concerns[2]) && <><Choices title="Where do you feel the jaw discomfort?" items={locations} value={draft.location} change={change("location")}/>
         <Choices title="When do you feel it?" items={timings} value={draft.timing} change={change("timing")}/></>}
-      <details className="card history"><summary>Additional details for Dr. Brenner (optional)</summary>
-        {history.map(q => <label key={q.key}>{q.label}<select value={draft[q.key] || ""} onChange={e=>change(q.key)(e.target.value)}>
-          <option value="">Skip this question</option>{q.options.map(option=><option key={option}>{option}</option>)}</select></label>)}
-        <label>What have you already tried, and did it help?<textarea rows="2" maxLength="240" value={draft.priorCare || ""} onChange={e=>change("priorCare")(e.target.value)}/></label>
-      </details>
-      <GoalQuestion initialValue={draft.goal} onCommit={setGoal} setListening={setListening}/>
+      <DictatedQuestion id="goal" label="What would you most like help with?" initialValue={draft.goal} onCommit={setGoal}
+        maxLength={400} required listening={listening} setListening={setListening}/>
+      <section className="history" aria-labelledby="history-heading">
+        <h2 id="history-heading">Additional details for Dr. Brenner</h2>
+        <p>These questions are optional. Select an answer again to clear it.</p>
+        {history.map(q => <fieldset className="history-question" key={q.key}><legend>{q.label}</legend>
+          <div className="answer-options">{q.options.map(option =>
+            <button type="button" key={option} aria-pressed={draft[q.key] === option}
+              onClick={()=>change(q.key)(draft[q.key] === option ? "" : option)}>{option}</button>
+          )}</div>
+        </fieldset>)}
+        <DictatedQuestion id="prior-care" label="What have you already tried, and did it help?"
+          initialValue={draft.priorCare || ""} onCommit={setPriorCare} maxLength={240} listening={listening} setListening={setListening}/>
+      </section>
       <div className="actions"><button disabled={listening}>See my visit brief</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
     {step === 3 && <><Brief answers={answers}/>
       <div className="actions"><button className="secondary" onClick={()=>window.print()}>Print or save PDF</button>
