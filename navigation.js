@@ -70,6 +70,9 @@ function initializeHeader(header) {
   staff.href = new URL('admin/', assetRoot).href;
   staff.className = 'ghost staff-login';
   staff.textContent = 'Staff login';
+  const desktopStaff = staff.cloneNode(true);
+  desktopStaff.classList.add('desktop-staff');
+  header.append(desktopStaff);
   content.append(profiles.cloneNode(true), staff);
   dialog.insertAdjacentHTML('beforeend', '<p class="menu-credit"><span>POWERED BY</span> <a href="https://reimagebs.com" target="_blank" rel="noopener noreferrer">REIMAGE</a></p>');
   header.classList.add('has-menu');
@@ -227,3 +230,13 @@ function initializeReviewPreferences() {
 
 initializeFooter();
 initializeReviewPreferences();
+
+const treatmentDirectory = document.querySelector('.treatment-groups');
+if (treatmentDirectory) {
+  const wide = matchMedia('(min-width:56rem)');
+  const arrange = () => {
+    for (const group of treatmentDirectory.querySelectorAll('details')) group.open = wide.matches;
+  };
+  arrange();
+  wide.addEventListener('change', arrange);
+}
