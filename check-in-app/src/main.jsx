@@ -1,4 +1,4 @@
-import React, {useRef, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {createRoot} from "react-dom/client";
 import {ConvexHttpClient} from "convex/browser";
 import {api} from "../../convex/_generated/api";
@@ -7,17 +7,44 @@ import {Brief} from "../../shared/VisitBrief";
 import {concerns, frequencies, breathing, locations, timings, windows, hasSleep} from "../../shared/brief";
 import "../../shared/app.css";
 
+import {attachDictation} from "./dictation";
+import "./check-in.css";
+
 const client = new ConvexHttpClient(deploymentUrl);
 function Choices({title, items, value, change, multiple=false}) {
-  return <fieldset><legend>{title}</legend>{items.map(item =>
+  return <div className="card question"><fieldset><legend>{title}</legend>{items.map(item =>
     <label className="choice" key={item}><input type={multiple ? "checkbox" : "radio"} name={title}
       checked={multiple ? value.includes(item) : value === item} required={!multiple}
       onChange={() => change(multiple ? (value.includes(item) ? value.filter(x => x !== item) : [...value,item]) : item)}/>{item}</label>
-  )}</fieldset>;
+  )}</fieldset></div>;
+}
+function GoalQuestion({initialValue, onCommit, setListening}) {
+  const field = useRef(null);
+  const mic = useRef(null);
+  const status = useRef(null);
+  useEffect(() => attachDictation({
+    field:field.current, button:mic.current, status:status.current, onCommit, setListening
+  }), [onCommit, setListening]);
+  return <div className="card question">
+    <div className="goal-heading">
+      <label htmlFor="goal">What would you most like help with?</label>
+      <button ref={mic} type="button" className="secondary mic-button" hidden
+        aria-label="Voice to text" aria-controls="goal" title="Voice to text">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4m-4 0h8"/>
+        </svg><span aria-hidden="true"/>
+      </button>
+    </div>
+    <textarea id="goal" ref={field} required maxLength="400" rows="3" defaultValue={initialValue}
+      onChange={event => onCommit(event.target.value)} aria-describedby="voice-status"/>
+    <p ref={status} id="voice-status" role="status" hidden/>
+  </div>;
 }
 function CheckIn() {
   const [step, setStep] = useState(1);
   const [draft, setDraft] = useState({concerns:[], goal:""});
+  const [listening, setListening] = useState(false);
+  const setGoal = useCallback(goal => setDraft(old => ({...old, goal})), []);
   const [sharing, setSharing] = useState(false);
   const [available, setAvailable] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -56,13 +83,13 @@ function CheckIn() {
       <p>What brought you here today? Choose all that apply. Your answers stay in this tab until you ask us to call.</p>
       <Choices title="What have you noticed?" items={concerns} value={draft.concerns} change={change("concerns")} multiple/>
       <button>Continue</button></form>}
-    {step === 2 && <form onSubmit={e=>{e.preventDefault(); if(answers.goal) go(3); else setError("Tell us what you want help with.");}}>
+    {step === 2 && <form onSubmit={e=>{e.preventDefault(); if(listening) return; if(answers.goal) go(3); else setError("Tell us what you want help with.");}}>
       <Choices title="How often does this bother you?" items={frequencies} value={draft.frequency} change={change("frequency")}/>
       {hasSleep(draft.concerns) && <Choices title="Has anyone noticed breathing pauses or gasping while you sleep?" items={breathing} value={draft.breathing} change={change("breathing")}/>}
       {draft.concerns.includes(concerns[2]) && <><Choices title="Where do you feel the jaw discomfort?" items={locations} value={draft.location} change={change("location")}/>
         <Choices title="When do you feel it?" items={timings} value={draft.timing} change={change("timing")}/></>}
-      <label>What would you most like help with?<textarea required maxLength="400" rows="3" value={draft.goal} onChange={e=>change("goal")(e.target.value)}/></label>
-      <div className="actions"><button>See my visit brief</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
+      <GoalQuestion initialValue={draft.goal} onCommit={setGoal} setListening={setListening}/>
+      <div className="actions"><button disabled={listening}>See my visit brief</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
     {step === 3 && <><Brief answers={answers}/>
       <div className="actions"><button className="secondary" onClick={()=>window.print()}>Print or save PDF</button>
       {!sent && !busy && <button className="secondary" onClick={()=>go(2)}>Edit my answers</button>}</div>

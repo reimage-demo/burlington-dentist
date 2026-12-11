@@ -1,0 +1,5 @@
+Vosk Browser 0.0.8, Ciaran O'Reilly
+https://github.com/ccoreilly/vosk-browser
+Vosk small US English model 0.15, Alpha Cephei
+https://alphacephei.com/vosk/models
+Both are provided under the Apache License 2.0. The browser model archive is distributed by the vosk-browser project.
