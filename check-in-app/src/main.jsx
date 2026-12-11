@@ -10,6 +10,7 @@ import "../../shared/app.css";
 import {attachDictation} from "./dictation";
 import "./check-in.css";
 
+const stepTitles = ["Sleep & jaw check-in", "Your symptoms", "Additional details (optional)", "Contact details & review"];
 const client = new ConvexHttpClient(deploymentUrl);
 function Choices({title, items, value, change, multiple=false}) {
   return <div className="card question"><fieldset><legend>{title}</legend>{items.map(item =>
@@ -46,7 +47,8 @@ function CheckIn() {
   const [listening, setListening] = useState(null);
   const setGoal = useCallback(goal => setDraft(old => ({...old, goal})), []);
   const setPriorCare = useCallback(priorCare => setDraft(old => ({...old, priorCare})), []);
-  const [sharing, setSharing] = useState(false);
+  const [includeHistory, setIncludeHistory] = useState(true);
+  const [contact, setContact] = useState({name:"", phone:"", callback:windows[0]});
   const [available, setAvailable] = useState(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -58,33 +60,40 @@ function CheckIn() {
   if (hasSleep(draft.concerns)) answers.breathing = draft.breathing;
   if (draft.concerns.includes(concerns[2])) Object.assign(answers,{location:draft.location,timing:draft.timing});
   const history = relevantHistory(draft.concerns);
-  for (const q of history) if (draft[q.key]) answers[q.key] = draft[q.key];
-  if (draft.priorCare?.trim()) answers.priorCare = draft.priorCare.trim();
+  if (includeHistory) {
+    for (const q of history) if (draft[q.key]) answers[q.key] = draft[q.key];
+    if (draft.priorCare?.trim()) answers.priorCare = draft.priorCare.trim();
+  }
   function go(next) {
-    setError(""); setSharing(false); setStep(next);
+    setError(""); setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
-    if (next === 3) client.query(api.requests.available, {}).then(setAvailable).catch(() => setAvailable(false));
+    if (next === 4) client.query(api.requests.available, {}).then(setAvailable).catch(() => setAvailable(false));
   }
   async function send(event) {
     event.preventDefault();
-    if (busy) return;
-    const data = new FormData(event.currentTarget);
+    if (busy || available !== true || sent) return;
+    const digits = contact.phone.replace(/\D/g, "");
+    if (!contact.name.trim()) {setError("Enter your name so the office knows whom to ask for."); return;}
+    if (!/^[+() .0-9-]+$/.test(contact.phone.trim()) || digits.length < 7 || digits.length > 15) {
+      setError("Enter a phone number with 7 to 15 digits so the office can call you."); return;
+    }
     setBusy(true); setError("");
     try {
       // getRandomValues also works on local HTTP phone previews.
       token.current ??= Array.from(crypto.getRandomValues(new Uint8Array(18)),
         byte => byte.toString(16).padStart(2, "0")).join("");
-      await client.mutation(api.requests.submit, {token:token.current, answers, name:data.get("name").trim(),
-        phone:data.get("phone").trim(), callback:data.get("callback"), consent:true});
-      setSent(true); setSharing(false);
+      await client.mutation(api.requests.submit, {token:token.current, answers, name:contact.name.trim(),
+        phone:contact.phone.trim(), callback:contact.callback, consent:true});
+      setSent(true);
+      requestAnimationFrame(() => heading.current?.focus());
     } catch {setError("We couldn’t confirm your request. Check your contact details and try again, or call (860) 673-7155.");}
     finally {setBusy(false);}
   }
   return <>
-    <p className="screen">For adults · {step < 3 ? "Step " + step + " of 2" : "Visit brief"}</p>
-    <h1 ref={heading} tabIndex="-1">{step === 3 ? "Your visit brief" : "Sleep & jaw check-in"}</h1>
+    <p className="screen">For adults · Step {step} of 4</p>
+    <h1 ref={heading} tabIndex="-1">{sent ? "Callback requested" : stepTitles[step - 1]}</h1>
     {step === 1 && <form onSubmit={e=>{e.preventDefault(); if(draft.concerns.length) go(2); else setError("Choose at least one concern.");}}>
-      <p>What brought you here today? Choose all that apply. Your answers stay in this tab until you ask us to call.</p>
+      <p>What brought you here today? Choose all that apply. On the last step, you can review your notes and leave your name and phone number for a callback. Your answers stay in this tab until you send them.</p>
       <Choices title="What have you noticed?" items={concerns} value={draft.concerns} change={change("concerns")} multiple/>
       <button>Continue</button></form>}
     {step === 2 && <form onSubmit={e=>{e.preventDefault(); if(listening) return; if(answers.goal) go(3); else setError("Tell us what you want help with.");}}>
@@ -94,9 +103,10 @@ function CheckIn() {
         <Choices title="When do you feel it?" items={timings} value={draft.timing} change={change("timing")}/></>}
       <DictatedQuestion id="goal" label="What would you most like help with?" initialValue={draft.goal} onCommit={setGoal}
         maxLength={400} required listening={listening} setListening={setListening}/>
-      <section className="history" aria-labelledby="history-heading">
-        <h2 id="history-heading">Additional details for Dr. Brenner</h2>
-        <p>These questions are optional. Select an answer again to clear it.</p>
+      <div className="actions"><button disabled={Boolean(listening)}>Continue</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
+    {step === 3 && <form onSubmit={e=>{e.preventDefault(); if (!listening) {setIncludeHistory(true); go(4);}}}>
+        <p>Answer any questions you’d like Dr. Brenner to know about, or skip to your contact details.</p>
+        <button type="button" className="secondary" disabled={Boolean(listening)} onClick={()=>{setIncludeHistory(false); go(4);}}>Skip optional details</button>
         {history.map(q => <fieldset className="history-question" key={q.key}><legend>{q.label}</legend>
           <div className="answer-options">{q.options.map(option =>
             <button type="button" key={option} aria-pressed={draft[q.key] === option}
@@ -105,21 +115,23 @@ function CheckIn() {
         </fieldset>)}
         <DictatedQuestion id="prior-care" label="What have you already tried, and did it help?"
           initialValue={draft.priorCare || ""} onCommit={setPriorCare} maxLength={240} listening={listening} setListening={setListening}/>
-      </section>
-      <div className="actions"><button disabled={listening}>See my visit brief</button><button type="button" className="secondary" onClick={()=>go(1)}>Back</button></div></form>}
-    {step === 3 && <><Brief answers={answers}/>
-      <div className="actions"><button className="secondary" onClick={()=>window.print()}>Print or save PDF</button>
-      {!sent && !busy && <button className="secondary" onClick={()=>go(2)}>Edit my answers</button>}</div>
-      {sent ? <p role="status">Your request reached Dr. Brenner’s office. Staff will call you at the number you shared.</p>
-        : available === null ? <p role="status">Checking callback availability…</p>
-        : !available ? <p className="screen">To discuss your brief, call Dr. Brenner’s office at <a href="tel:+18606737155">(860) 673-7155</a>.</p>
-        : !sharing ? <button onClick={()=>setSharing(true)}>Request a call about my notes</button>
-        : <form className="card contact" onSubmit={send}><h2>Request a callback</h2>
-          <label>Your name<input name="name" autoComplete="name" required maxLength="100"/></label>
-          <label>Phone number<input name="phone" type="tel" autoComplete="tel" required maxLength="30"/></label>
-          <label>Best time to call<select name="callback">{windows.map(w=><option key={w}>{w}</option>)}</select></label>
-          <label className="choice"><input type="checkbox" required/>Share the brief above and my contact details with Dr. Brenner’s office so staff can call me.</label>
-          <button disabled={busy}>{busy ? "Sending…" : "Send my notes and request a call"}</button></form>}</>}
+      <div className="actions"><button disabled={Boolean(listening)}>Continue to contact details</button><button type="button" className="secondary" onClick={()=>go(2)}>Back</button></div></form>}
+    {step === 4 && <>
+      {sent ? <p role="status">Your request reached Dr. Brenner’s office. Staff will call you at {contact.phone}.</p>
+        : available === false ? <p className="screen">To discuss your brief, call Dr. Brenner’s office at <a href="tel:+18606737155">(860) 673-7155</a>.</p>
+        : <form id="callback" className="card contact" onSubmit={send}>
+          <h2>Where can we reach you?</h2>
+          <label>Your name<input name="name" readOnly={busy} autoComplete="name" required maxLength="100" value={contact.name} onChange={e=>setContact({...contact,name:e.target.value})}/></label>
+          <label>Phone number<input name="phone" readOnly={busy} type="tel" autoComplete="tel" required maxLength="30" value={contact.phone} onChange={e=>setContact({...contact,phone:e.target.value})}/></label>
+          <label>Best time to call<select name="callback" disabled={busy} value={contact.callback} onChange={e=>setContact({...contact,callback:e.target.value})}>{windows.map(w=><option key={w}>{w}</option>)}</select></label>
+        </form>}
+      <Brief answers={answers}/>
+      {!sent && available !== false && <div className="screen">
+        <label className="choice"><input form="callback" type="checkbox" required/>Share these notes and my contact details with Dr. Brenner’s office so staff can call me.</label>
+        <button form="callback" disabled={busy || available !== true}>{busy ? "Sending…" : "Send my notes and request a call"}</button>
+      </div>}
+      <div className="actions">{!sent && !busy && <button className="secondary" onClick={()=>go(3)}>Back</button>}
+      <button className="secondary" onClick={()=>window.print()}>Print or save PDF</button></div></>}
     {error && <p role="alert">{error}</p>}
   </>;
 }
