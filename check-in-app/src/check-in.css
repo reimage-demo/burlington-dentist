@@ -23,7 +23,7 @@ h3, .question legend, .goal-heading label {
 .question .choice:last-child, .question textarea { margin-bottom: 0; }
 .goal-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
 .mic-button { width: 44px; height: 44px; flex: none; padding: 0; display: grid; place-items: center; }
-.mic-button[hidden], .mic-button[data-active] svg { display: none; }
+.mic-button[hidden], .mic-button span, .mic-button[data-active] svg { display: none; }
 .mic-button[data-active] { color: white; background: #2b4a73; }
-.mic-button[data-active] span { width: 14px; height: 14px; border-radius: 2px; background: currentColor; }
+.mic-button[data-active] span { display: block; width: 14px; height: 14px; border-radius: 2px; background: currentColor; }
 #voice-status { font-size: .9rem; margin: .6rem 0 0; }
