@@ -1,0 +1,17 @@
+@font-face { font-family: DM; src: url(assets/DM-Sans-normal-400.ttf); font-display: swap; }
+@font-face { font-family: DM; src: url(assets/DM-Sans-normal-600.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: DM; src: url(assets/DM-Sans-normal-800.ttf); font-weight: 800; font-display: swap; }
+
+:root {
+  --site-font: DM, Arial, sans-serif;
+  font: 100%/1.55 var(--site-font);
+}
+h1, h2, h3, .brand {
+  font-family: var(--site-font);
+  font-weight: 800;
+}
+h1 { line-height: .99; letter-spacing: -.065em; }
+h2 { line-height: 1.04; letter-spacing: -.05em; }
+h3 { line-height: 1.17; letter-spacing: -.035em; }
+.brand { line-height: 1.1; letter-spacing: -.04em; }
+.brand small { font: 400 .8rem/1.55 var(--site-font); letter-spacing: 0; }

@@ -1,18 +1,4 @@
-@font-face {
-  font-family: DM;
-  src: url('../../assets/DM-Sans-normal-800.ttf');
-  font-weight: 800;
-  font-display: swap;
-}
-
-header a, h1, h2, h3, .question legend, .goal-heading label {
-  font-family: DM, Arial, sans-serif;
-  font-weight: 800;
-}
-header a { letter-spacing: -.035em; }
-header small { letter-spacing: normal; }
-h1 { line-height: .99; letter-spacing: -.065em; }
-h2 { line-height: 1.04; letter-spacing: -.05em; }
+.question legend, .goal-heading label { font-weight: 800; }
 h3, .question legend, .goal-heading label {
   font-size: clamp(1.22rem, 1.85vw, 1.65rem);
   line-height: 1.17;
