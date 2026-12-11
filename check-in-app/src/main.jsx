@@ -9,6 +9,7 @@ import "../../shared/app.css";
 
 import {attachDictation} from "./dictation";
 import "./check-in.css";
+import {CallbackTime} from "./CallbackTime";
 
 const stepTitles = ["Sleep & jaw check-in", "Your symptoms", "Additional details (optional)", "Contact details & review"];
 const client = new ConvexHttpClient(deploymentUrl);
@@ -43,6 +44,7 @@ function DictatedQuestion({id, label, initialValue, onCommit, maxLength, require
 }
 function CheckIn() {
   const [step, setStep] = useState(1);
+  const [hasNavigated, setHasNavigated] = useState(false);
   const [draft, setDraft] = useState({concerns:[], goal:""});
   const [listening, setListening] = useState(null);
   const setGoal = useCallback(goal => setDraft(old => ({...old, goal})), []);
@@ -65,7 +67,7 @@ function CheckIn() {
     if (draft.priorCare?.trim()) answers.priorCare = draft.priorCare.trim();
   }
   function go(next) {
-    setError(""); setStep(next);
+    setError(""); setHasNavigated(true); setStep(next);
     requestAnimationFrame(() => heading.current?.focus());
     if (next === 4) client.query(api.requests.available, {}).then(setAvailable).catch(() => setAvailable(false));
   }
@@ -89,9 +91,11 @@ function CheckIn() {
     } catch {setError("We couldn’t confirm your request. Check your contact details and try again, or call (860) 673-7155.");}
     finally {setBusy(false);}
   }
-  return <>
-    <p className="screen">For adults · Step {step} of 4</p>
+  return <div className="check-in-step" key={step}>
+    <p className="screen step-progress">For adults · Step {step} of 4</p>
     <h1 ref={heading} tabIndex="-1">{sent ? "Callback requested" : stepTitles[step - 1]}</h1>
+    {hasNavigated && <div className="step-skeleton" aria-hidden="true"><i/><i/><i/></div>}
+    <div className={hasNavigated ? "step-content entering" : "step-content"}>
     {step === 1 && <form onSubmit={e=>{e.preventDefault(); if(draft.concerns.length) go(2); else setError("Choose at least one concern.");}}>
       <p>What brought you here today? Choose all that apply. On the last step, you can review your notes and leave your name and phone number for a callback. Your answers stay in this tab until you send them.</p>
       <Choices title="What have you noticed?" items={concerns} value={draft.concerns} change={change("concerns")} multiple/>
@@ -123,7 +127,7 @@ function CheckIn() {
           <h2>Where can we reach you?</h2>
           <label>Your name<input name="name" readOnly={busy} autoComplete="name" required maxLength="100" value={contact.name} onChange={e=>setContact({...contact,name:e.target.value})}/></label>
           <label>Phone number<input name="phone" readOnly={busy} type="tel" autoComplete="tel" required maxLength="30" value={contact.phone} onChange={e=>setContact({...contact,phone:e.target.value})}/></label>
-          <label>Best time to call<select name="callback" disabled={busy} value={contact.callback} onChange={e=>setContact({...contact,callback:e.target.value})}>{windows.map(w=><option key={w}>{w}</option>)}</select></label>
+          <CallbackTime value={contact.callback} disabled={busy} onChange={callback=>setContact({...contact, callback})}/>
         </form>}
       <Brief answers={answers}/>
       {!sent && available !== false && <div className="screen">
@@ -133,6 +137,7 @@ function CheckIn() {
       <div className="actions">{!sent && !busy && <button className="secondary" onClick={()=>go(3)}>Back</button>}
       <button className="secondary" onClick={()=>window.print()}>Print or save PDF</button></div></>}
     {error && <p role="alert">{error}</p>}
-  </>;
+    </div>
+  </div>;
 }
 createRoot(document.getElementById("root")).render(<CheckIn/>);

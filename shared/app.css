@@ -26,7 +26,7 @@ a {color:inherit} :focus-visible {outline:3px solid #2b4a73;outline-offset:3px}
 @media print {header,.actions,.contact,.screen {display:none} main {margin:0;max-width:none}.brief {border:0}body {background-color:white}}
 
 @media (hover: hover) {
-  #root:not(:has(.staff-shell)) button:not(.secondary,[aria-pressed]):enabled:hover,
+  #root:not(:has(.staff-shell)) button:not(.secondary,[aria-pressed],[role=combobox]):enabled:hover,
   .answer-options button[aria-pressed=true]:hover,
   .mic-button[data-active]:enabled:hover { background-color:var(--control-dark); }
   .answer-options button[aria-pressed=false]:hover { background-color:var(--control-tint); }

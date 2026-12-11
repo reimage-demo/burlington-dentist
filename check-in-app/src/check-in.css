@@ -21,3 +21,31 @@ h3, .question legend, .goal-heading label {
 .answer-options { display:flex; flex-wrap:wrap; gap:.5rem; }
 .answer-options button { min-height:44px; padding:.48rem .9rem; border:1px solid #9baebc; border-radius:2rem; background-color:white; color:#2b4a73; font:400 .95rem/1.3 var(--site-font); }
 .answer-options button[aria-pressed=true] { border-color:#2b4a73; background-color:#2b4a73; color:white; font-weight:600; }
+
+#root {margin-block:clamp(1rem,3vw,2rem)}
+.check-in-step {position:relative;display:grid}
+.step-progress {margin:0 0 .35rem;font-size:.9rem}
+.check-in-step h1 {margin:0 0 .5rem;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;letter-spacing:-.04em}
+.check-in-step h2 {font-size:clamp(1.25rem,2vw,1.55rem)}
+.step-content,.step-skeleton {grid-area:3 / 1;min-width:0}
+.step-skeleton {display:none}
+@media screen and (prefers-reduced-motion:no-preference) {
+  .step-skeleton {display:grid;align-self:start;gap:12px;padding:20px;border-radius:1rem;background:white;pointer-events:none;animation:skeleton-out 240ms ease-out both}
+  .step-skeleton i {display:block;height:12px;width:64%;background:#e5ebf1;border-radius:6px}
+  .step-skeleton i:first-child {width:36%}
+  .step-skeleton i:last-child {width:52%}
+  .step-content.entering {animation:step-in 240ms ease-out both}
+}
+@keyframes skeleton-out {0%,30% {opacity:1} 100% {opacity:0;visibility:hidden}}
+@keyframes step-in {0%,25% {opacity:0} 100% {opacity:1}}
+
+.contact :is(input[name=name],input[name=phone],button.callback-trigger) {
+  box-sizing:border-box;width:100%;height:48px;margin:.25rem 0 1rem;padding:0 .75rem;
+  border:1px solid #91a3ae;border-radius:.4rem;background:white;color:#2b4a73;font:400 1rem/1.4 var(--site-font);
+}
+.callback-trigger,.callback-option {display:flex;align-items:center;justify-content:space-between;gap:.75rem;text-align:left}
+.callback-options {z-index:10;width:var(--radix-select-trigger-width);max-height:var(--radix-select-content-available-height);overflow:auto;padding:4px;border:1px solid #a2b4c3;border-radius:.5rem;background:white;color:#2b4a73;box-shadow:0 6px 18px #18345416}
+.callback-option {min-height:44px;padding:.5rem .75rem;border-radius:.3rem;cursor:pointer}
+.callback-option[data-state=checked] {font-weight:600}
+.callback-option[data-highlighted] {outline:0;background:var(--control-tint)}
+.contact button.callback-trigger:enabled:is(:hover,[data-state=open]) {color:#2b4a73;background:var(--control-tint);border-color:#627d97}
