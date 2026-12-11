@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from "react";
 import {useAuthActions} from "@convex-dev/auth/react";
 import {useMutation, usePaginatedQuery, useQuery} from "convex/react";
-import {Inbox, CircleDot, PhoneCall, CircleCheck, PanelLeftClose, PanelLeftOpen, LogOut, ExternalLink, Search, X, Phone, Clock, Calendar, ChevronRight} from "lucide-react";
+import {Inbox, CircleDot, PhoneCall, CircleCheck, PanelLeftClose, PanelLeftOpen, LogOut, ExternalLink, Bell, Search, X, Phone, Clock, Calendar, ChevronRight} from "lucide-react";
 import {api} from "../../convex/_generated/api";
 import {visitBrief} from "../../shared/brief";
 import logo from "../../assets/brenner-mark.svg";
@@ -52,12 +52,63 @@ function RequestDialog({id, close}) {
           <select id="request-status" disabled={saving} value={row.status} onChange={e=>change(e.target.value)}>
             {queues.slice(1).map(q=><option key={q.label}>{q.label}</option>)}</select>
           {saving && <small role="status">Saving…</small>}{error && <small role="alert">{error}</small>}</div>
-        <h3>Sleep &amp; jaw brief</h3><dl className="visit-notes">{brief.notes.map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl>
-        <h3>Questions for the visit</h3><ul>{brief.questions.map(q=><li key={q}>{q}</li>)}</ul>
-        {brief.guidance && <p>{brief.guidance}</p>}
+        <section className="detail-section"><h3>Sleep &amp; jaw brief</h3><dl className="visit-notes">{brief.notes.map(([key,value])=><div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}</dl></section>
+        <section className="detail-section"><h3>Questions for the visit</h3><ul>{brief.questions.map(q=><li key={q}>{q}</li>)}</ul>
+        {brief.guidance && <p>{brief.guidance}</p>}</section>
       </>}
     </div>
   </dialog>;
+}
+
+function WorkspaceBar({term, setTerm, viewNew}) {
+  const [open,setOpen] = useState(false);
+  const searchBox = useRef(null);
+  const disclosure = useRef(null);
+  const bell = useRef(null);
+  const latest = useQuery(api.requests.queue, {name:"",status:"New",paginationOpts:{numItems:5,cursor:null}});
+  const hasNew = Boolean(latest?.page.length);
+  useEffect(()=>{
+    function onKey(event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase()==="k" && !document.querySelector("dialog[open]")) {
+        event.preventDefault();
+        setOpen(false);
+        searchBox.current.focus();
+      }
+      if (open && event.key==="Escape") {setOpen(false);bell.current.focus();}
+    }
+    function dismiss(event) {
+      if (!disclosure.current?.contains(event.target)) setOpen(false);
+    }
+    document.addEventListener("keydown",onKey);
+    if (open) {
+      document.addEventListener("pointerdown",dismiss);
+      document.addEventListener("focusin",dismiss);
+    }
+    return ()=>{
+      document.removeEventListener("keydown",onKey);
+      document.removeEventListener("pointerdown",dismiss);
+      document.removeEventListener("focusin",dismiss);
+    };
+  },[open]);
+  return <div className="workspace-bar">
+    <label className="search-box"><Search size={17}/>
+      <input ref={searchBox} type="search" aria-label="Search by name" placeholder="Search this queue by name"
+        maxLength={100} value={term} onChange={e=>setTerm(e.target.value)}/>
+    </label>
+    <div className="bar-actions">
+      <div className="notification-control" ref={disclosure}>
+        <button className="bar-icon" ref={bell} type="button" aria-label={hasNew?"Notifications, new callbacks waiting":"Notifications"}
+          title="Callback notifications" aria-controls="callback-notifications" aria-expanded={open} onClick={()=>setOpen(!open)}>
+          <Bell/>{hasNew && <span className="notification-dot"/>}</button>
+        <section id="callback-notifications" className="notification-panel" hidden={!open} aria-label="Callback notifications">
+          <h2>New callbacks</h2>
+          {!latest ? <p>Loading…</p> : hasNew ? <ul>{latest.page.map(row=><li key={row._id}><strong>{row.name}</strong><small>{formatter.format(row.received)}</small></li>)}</ul> : <p>No callbacks are waiting in the New queue.</p>}
+          <button className="secondary" onClick={()=>{setOpen(false); viewNew();}}>View new requests</button>
+        </section>
+      </div>
+      <a className="bar-icon" href="../" aria-label="Practice website" title="Practice website"><ExternalLink/></a>
+    </div>
+  </div>;
 }
 
 export function Workspace() {
@@ -86,14 +137,15 @@ export function Workspace() {
       <button className="rail-toggle" onClick={toggle} aria-label={compact?"Expand sidebar":"Collapse sidebar"} title={compact?"Expand sidebar":"Collapse sidebar"} aria-expanded={!compact}>
         {compact?<PanelLeftOpen/>:<PanelLeftClose/>}<span>Collapse sidebar</span></button>
       <nav aria-label="Callback queues">{queues.map(({label,icon:Icon})=><button key={label} aria-current={label===active?"page":undefined} aria-label={label} title={label} onClick={()=>{setActive(label);if(matchMedia("(max-width:720px)").matches)setCompact(true);}}><Icon/><span>{label}</span></button>)}</nav>
-      <div className="rail-bottom"><a href="../" aria-label="Practice website" title="Practice website"><ExternalLink/><span>Practice website</span></a>
+      <div className="rail-bottom">
         <button onClick={()=>signOut()} aria-label="Sign out" title="Sign out"><LogOut/><span>Sign out</span></button></div>
     </aside>
     <section className="staff-content" aria-label="Callback inbox">
-      <div className="workspace-bar"><Inbox size={18}/> Callback inbox <span>/</span> <strong>{active}</strong></div>
+      <WorkspaceBar term={term} setTerm={setTerm} viewNew={()=>{
+        setActive("New");setTerm("");setSearch("");title.current?.focus();
+      }}/>
       <div className="inbox-page"><h1 ref={title} tabIndex="-1">{active==="All requests"?"Callback requests":active+" requests"}</h1>
-        <div className="inbox-panel"><div className="queue-tools"><label className="search-box"><Search size={18}/>
-          <input type="search" aria-label="Search by name" placeholder="Search by name" maxLength={100} value={term} onChange={e=>setTerm(e.target.value)}/></label></div>
+        <div className="inbox-panel">
         <div className="queue-columns" aria-hidden="true"><span>Patient</span><span>Call preference</span><span>Received</span><span>Status</span><span/></div>
         {status==="LoadingFirstPage"?<p className="queue-empty" role="status">Loading requests…</p>:!results.length?<p className="queue-empty" role="status">{search?"No matching requests in this queue.":"No requests in this queue."}</p>:null}
         <ul className="queue-list">{results.map(row=><li key={row._id}><button className="queue-row" onClick={event=>{opener.current=event.currentTarget;setSelected(row._id);}}>
